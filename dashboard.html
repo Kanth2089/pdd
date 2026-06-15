@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+
+            /* BACKGROUND IMAGE */
+            background-image: url('https://images.unsplash.com/photo-1517842645767-c639042777db');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            height: 100vh;
+        }
+
+        /* OVERLAY */
+        .overlay {
+            background: rgba(0, 0, 0, 0.6);
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        h2 {
+            color: white;
+            margin-bottom: 20px;
+        }
+
+        button {
+            padding: 15px 25px;
+            margin: 10px;
+            font-size: 16px;
+            cursor: pointer;
+            border: none;
+            background: #4facfe;
+            color: white;
+            border-radius: 8px;
+        }
+
+        button:hover {
+            background: #007bff;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="overlay">
+
+    <h2>📅 Study Dashboard</h2>
+
+    <!-- EXISTING BUTTONS -->
+    <button onclick="goTimetable()">📅 Timetable</button>
+    <button onclick="goExams()">📝 Exams</button>
+
+    <!-- ✅ NEW BOOKS BUTTON -->
+    <button onclick="goBooks()">📚 Books</button>
+
+</div>
+
+<script>
+function goTimetable() {
+    window.location.href = "timetable.html";
+}
+
+function goExams() {
+    window.location.href = "exams.html";
+}
+
+/* ✅ NEW FUNCTION FOR BOOKS */
+function goBooks() {
+    window.location.href = "books.php";
+}
+</script>
+
+</body>
+</html>

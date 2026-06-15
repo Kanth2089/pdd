@@ -1,0 +1,533 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Study Timetable</title>
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+body{
+
+font-family:Arial, "Noto Sans Telugu", sans-serif;
+
+background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7');
+
+background-size:cover;
+
+background-position:center;
+
+background-repeat:no-repeat;
+
+min-height:100vh;
+}
+
+.overlay{
+
+width:100%;
+
+min-height:100vh;
+
+background:rgba(0,0,0,0.8);
+
+padding:40px;
+}
+
+.container{
+
+text-align:center;
+}
+
+h1{
+
+color:white;
+
+font-size:50px;
+
+margin-bottom:40px;
+}
+
+select,input{
+
+width:350px;
+
+padding:15px;
+
+margin:12px;
+
+border:none;
+
+border-radius:10px;
+
+font-size:18px;
+}
+
+button{
+
+padding:15px 30px;
+
+margin:15px;
+
+background:#007bff;
+
+color:white;
+
+border:none;
+
+border-radius:10px;
+
+font-size:20px;
+
+cursor:pointer;
+
+transition:0.3s;
+}
+
+button:hover{
+
+background:#0056b3;
+
+transform:scale(1.05);
+}
+
+table{
+
+width:100%;
+
+margin-top:40px;
+
+border-collapse:collapse;
+
+background:white;
+
+border-radius:10px;
+
+overflow:hidden;
+}
+
+th{
+
+background:#007bff;
+
+color:white;
+
+padding:15px;
+
+font-size:22px;
+}
+
+td{
+
+padding:15px;
+
+border:1px solid #ddd;
+
+font-size:18px;
+}
+
+.heading{
+
+color:white;
+
+font-size:40px;
+
+margin-top:40px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="container">
+
+<h1>
+
+📅 Study Timetable
+
+<br>
+
+స్టడీ టైమ్‌టేబుల్
+
+</h1>
+
+<select id="category">
+
+<option value="">
+
+Select Category / కేటగిరీ ఎంచుకోండి
+
+</option>
+
+<option value="police">
+
+Police / పోలీస్
+
+</option>
+
+<option value="groups">
+
+Groups / గ్రూప్స్
+
+</option>
+
+<option value="banking">
+
+Banking / బ్యాంకింగ్
+
+</option>
+
+<option value="railway">
+
+Railway / రైల్వే
+
+</option>
+
+<option value="school">
+
+School / స్కూల్
+
+</option>
+
+<option value="college">
+
+College / కాలేజ్
+
+</option>
+
+</select>
+
+<br>
+
+<input type="date" id="startDate">
+
+<br>
+
+<input type="date" id="endDate">
+
+<br>
+
+<button onclick="generateTimetable()">
+
+Generate Timetable / టైమ్‌టేబుల్ రూపొందించు
+
+</button>
+
+<button onclick="goBack()">
+
+⬅ Back / వెనుకకు
+
+</button>
+
+<div id="output"></div>
+
+</div>
+
+</div>
+
+<script>
+
+function generateTimetable(){
+
+let category = document.getElementById("category").value;
+
+let startDate = new Date(document.getElementById("startDate").value);
+
+let endDate = new Date(document.getElementById("endDate").value);
+
+let output = document.getElementById("output");
+
+if(category=="" || isNaN(startDate) || isNaN(endDate)){
+
+alert("Please select category and dates");
+
+return;
+
+}
+
+let subjects = [];
+
+/* POLICE */
+
+if(category=="police"){
+
+subjects = [
+
+["Reasoning / రీజనింగ్","Analogy / అనాలజీ"],
+
+["Arithmetic / అంకగణితం","Percentages / శాతం"],
+
+["General Science / సాధారణ సైన్స్","Physics / భౌతిక శాస్త్రం"],
+
+["History / చరిత్ర","Modern India / ఆధునిక భారతదేశం"],
+
+["Polity / పాలిటీ","Indian Constitution / భారత రాజ్యాంగం"],
+
+["Geography / భూగోళశాస్త్రం","Indian Rivers / భారత నదులు"],
+
+["Current Affairs / కరెంట్ అఫైర్స్","Daily News / రోజువారీ వార్తలు"],
+
+["English / ఆంగ్లం","Grammar / వ్యాకరణం"],
+
+["Mock Tests / మాక్ టెస్టులు","Previous Papers / పాత ప్రశ్నాపత్రాలు"]
+
+];
+
+}
+
+/* GROUPS */
+
+else if(category=="groups"){
+
+subjects = [
+
+["History / చరిత్ర","Ancient India / ప్రాచీన భారతదేశం"],
+
+["Polity / పాలిటీ","Constitution / రాజ్యాంగం"],
+
+["Economy / ఆర్థిక వ్యవస్థ","GDP / జీడీపీ"],
+
+["Geography / భూగోళశాస్త్రం","Earth / భూమి"],
+
+["Science / సైన్స్","Chemistry / రసాయన శాస్త్రం"],
+
+["Mental Ability / మానసిక సామర్థ్యం","Puzzles / పజిల్స్"],
+
+["Current Affairs / కరెంట్ అఫైర్స్","National News / జాతీయ వార్తలు"],
+
+["English / ఆంగ్లం","Vocabulary / పదజాలం"]
+
+];
+
+}
+
+/* BANKING */
+
+else if(category=="banking"){
+
+subjects = [
+
+["Quantitative Aptitude / గణిత సామర్థ్యం","Simplification / సరళీకరణ"],
+
+["Reasoning / రీజనింగ్","Puzzles / పజిల్స్"],
+
+["English / ఆంగ్లం","Reading Comprehension / రీడింగ్"],
+
+["Banking Awareness / బ్యాంకింగ్ అవగాహన","RBI / ఆర్బిఐ"],
+
+["Computer Knowledge / కంప్యూటర్ జ్ఞానం","MS Office / ఎంఎస్ ఆఫీస్"],
+
+["Current Affairs / కరెంట్ అఫైర్స్","Banking News / బ్యాంకింగ్ వార్తలు"]
+
+];
+
+}
+
+/* RAILWAY */
+
+else if(category=="railway"){
+
+subjects = [
+
+["Maths / గణితం","Profit & Loss / లాభనష్టాలు"],
+
+["Reasoning / రీజనింగ్","Blood Relations / రక్త సంబంధాలు"],
+
+["Science / సైన్స్","Physics Basics / భౌతిక శాస్త్రం"],
+
+["General Awareness / సాధారణ అవగాహన","Current Affairs / కరెంట్ అఫైర్స్"],
+
+["Mock Tests / మాక్ టెస్టులు","Previous Papers / పాత ప్రశ్నాపత్రాలు"],
+
+["Geography / భూగోళశాస్త్రం","Indian States / భారత రాష్ట్రాలు"]
+
+];
+
+}
+
+/* SCHOOL */
+
+else if(category=="school"){
+
+subjects = [
+
+["Telugu / తెలుగు","Grammar / వ్యాకరణం"],
+
+["English / ఆంగ్లం","Reading Skills / చదివే నైపుణ్యం"],
+
+["Hindi / హిందీ","Poems / పద్యాలు"],
+
+["Maths / గణితం","Algebra / బీజగణితం"],
+
+["Science / సైన్స్","Biology / జీవశాస్త్రం"],
+
+["Social / సోషల్","Indian History / భారత చరిత్ర"],
+
+["Computer / కంప్యూటర్","MS Office / ఎంఎస్ ఆఫీస్"],
+
+["PT / పీటీ","Games / ఆటలు"]
+
+];
+
+}
+
+/* COLLEGE */
+
+else if(category=="college"){
+
+subjects = [
+
+["C Language / సి లాంగ్వేజ్","Functions / ఫంక్షన్స్"],
+
+["C++ / సి ప్లస్ ప్లస్","OOP Concepts / ఓఓపీ కాన్సెప్ట్స్"],
+
+["Python / పైథాన్","Loops / లూప్స్"],
+
+["Java / జావా","Classes & Objects / క్లాసెస్"],
+
+["Database / డేటాబేస్","SQL Queries / ఎస్క్యూఎల్"],
+
+["Web Development / వెబ్ డెవలప్‌మెంట్","HTML CSS / హెచ్టీఎంఎల్ సిఎస్ఎస్"],
+
+["Computer Networks / కంప్యూటర్ నెట్వర్క్స్","OSI Model / ఓఎస్ఐ మోడల్"],
+
+["Lab / ల్యాబ్","Programming Practice / ప్రోగ్రామింగ్ అభ్యాసం"]
+
+];
+
+}
+
+let html = `
+
+<h2 class="heading">
+
+Generated Timetable / రూపొందించిన టైమ్‌టేబుల్
+
+</h2>
+
+<table>
+
+<tr>
+
+<th>Date / తేదీ</th>
+
+<th>Time / సమయం</th>
+
+<th>Subject / విషయం</th>
+
+<th>Topic / టాపిక్</th>
+
+</tr>
+
+`;
+
+let currentDate = new Date(startDate);
+
+let i = 0;
+
+while(currentDate <= endDate){
+
+let dateString = currentDate.toLocaleDateString();
+
+let sub = subjects[i % subjects.length];
+
+html += `
+
+<tr>
+
+<td>${dateString}</td>
+
+<td>5:00 AM - 7:00 AM</td>
+
+<td>${sub[0]}</td>
+
+<td>${sub[1]}</td>
+
+</tr>
+
+<tr>
+
+<td>${dateString}</td>
+
+<td>8:00 AM - 10:00 AM</td>
+
+<td>${sub[0]}</td>
+
+<td>${sub[1]} Practice / అభ్యాసం</td>
+
+</tr>
+
+<tr>
+
+<td>${dateString}</td>
+
+<td>11:00 AM - 1:00 PM</td>
+
+<td>${sub[0]}</td>
+
+<td>Important Questions / ముఖ్యమైన ప్రశ్నలు</td>
+
+</tr>
+
+<tr>
+
+<td>${dateString}</td>
+
+<td>2:00 PM - 4:00 PM</td>
+
+<td>${sub[0]}</td>
+
+<td>Revision / పునశ్చరణ</td>
+
+</tr>
+
+<tr>
+
+<td>${dateString}</td>
+
+<td>6:00 PM - 8:00 PM</td>
+
+<td>Mock Tests / మాక్ టెస్టులు</td>
+
+<td>Daily Test / రోజువారీ పరీక్ష</td>
+
+</tr>
+
+`;
+
+currentDate.setDate(currentDate.getDate()+1);
+
+i++;
+
+}
+
+html += `</table>`;
+
+output.innerHTML = html;
+
+}
+
+function goBack(){
+
+window.location.href="dashboard.php";
+
+}
+
+</script>
+
+</body>
+
+</html>

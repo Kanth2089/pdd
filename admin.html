@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Add Books</title>
+
+<style>
+
+body{
+
+font-family:Arial;
+
+background:#f4f6ff;
+
+text-align:center;
+
+padding-top:50px;
+
+}
+
+.container{
+
+background:white;
+
+width:400px;
+
+margin:auto;
+
+padding:30px;
+
+border-radius:10px;
+
+}
+
+input,select{
+
+width:90%;
+
+padding:12px;
+
+margin:10px;
+
+}
+
+button{
+
+padding:12px 25px;
+
+background:#007bff;
+
+color:white;
+
+border:none;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>
+📚 Add Books
+</h2>
+
+<form action="add_book.php" method="POST">
+
+<select name="category">
+
+<option value="police">Police</option>
+
+<option value="groups">Groups</option>
+
+<option value="banking">Banking</option>
+
+<option value="railway">Railway</option>
+
+</select>
+
+<input type="text"
+name="book_name"
+placeholder="Book Name"
+required>
+
+<input type="text"
+name="book_link"
+placeholder="Paste PDF Link"
+required>
+
+<button type="submit">
+Add Book
+</button>
+
+</form>
+
+</div>
+
+</body>
+</html>

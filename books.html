@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Books</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    font-family: Arial, "Noto Sans Telugu", sans-serif;
+
+    background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f');
+
+    background-size:cover;
+
+    background-position:center;
+
+    background-repeat:no-repeat;
+
+    min-height:100vh;
+}
+
+.overlay{
+
+    width:100%;
+
+    min-height:100vh;
+
+    background:rgba(0,0,0,0.75);
+
+    padding:40px;
+
+    text-align:center;
+}
+
+h1{
+
+    color:white;
+
+    font-size:50px;
+
+    margin-bottom:35px;
+}
+
+select{
+
+    width:420px;
+
+    padding:18px;
+
+    border:none;
+
+    border-radius:12px;
+
+    font-size:22px;
+
+    margin-bottom:25px;
+}
+
+button{
+
+    padding:16px 35px;
+
+    margin:12px;
+
+    border:none;
+
+    border-radius:12px;
+
+    background:#4facfe;
+
+    color:white;
+
+    font-size:22px;
+
+    cursor:pointer;
+}
+
+button:hover{
+
+    background:#007bff;
+}
+
+.book-container{
+
+    display:flex;
+
+    flex-wrap:wrap;
+
+    justify-content:center;
+
+    gap:30px;
+
+    margin-top:40px;
+}
+
+.book{
+
+    background:white;
+
+    width:320px;
+
+    padding:25px;
+
+    border-radius:15px;
+
+    box-shadow:0 0 20px rgba(0,0,0,0.5);
+}
+
+.book h2{
+
+    color:#007bff;
+
+    margin-bottom:15px;
+}
+
+.book p{
+
+    font-size:18px;
+
+    margin-bottom:20px;
+}
+
+.book a{
+
+    display:inline-block;
+
+    padding:12px 20px;
+
+    background:#007bff;
+
+    color:white;
+
+    text-decoration:none;
+
+    border-radius:10px;
+}
+
+.book a:hover{
+
+    background:#0056b3;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<h1>
+📚 Books / పుస్తకాలు
+</h1>
+
+<select id="goal">
+
+<option value="">
+Select Category / కేటగిరీ ఎంచుకోండి
+</option>
+
+<option value="police">
+Police / పోలీస్
+</option>
+
+<option value="groups">
+Groups / గ్రూప్స్
+</option>
+
+<option value="banking">
+Banking / బ్యాంకింగ్
+</option>
+
+<option value="railway">
+Railway / రైల్వే
+</option>
+
+</select>
+
+<br>
+
+<button onclick="showBooks()">
+Show Books / పుస్తకాలు చూపించు
+</button>
+
+<button onclick="goBack()">
+⬅ Back / వెనుకకు
+</button>
+
+<div id="output"></div>
+
+</div>
+
+<script>
+
+function showBooks(){
+
+let goal = document.getElementById("goal").value;
+
+let output = document.getElementById("output");
+
+/* POLICE BOOKS */
+
+if(goal=="police"){
+
+output.innerHTML = `
+
+<div class="book-container">
+
+<div class="book">
+
+<h2>
+Reasoning / రీజనింగ్
+</h2>
+
+<p>
+Police Reasoning Book / పోలీస్ రీజనింగ్ పుస్తకం
+</p>
+
+<a href="https://ia800905.us.archive.org/24/items/analyticalreasoningbymkpandey/Analytical%20Reasoning%20by%20M%20K%20Pandey.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+<div class="book">
+
+<h2>
+Arithmetic / అంకగణితం
+</h2>
+
+<p>
+Police Maths Book / పోలీస్ గణితం పుస్తకం
+</p>
+
+<a href="https://archive.org/download/rs-aggarwal-quantitative-aptitude-pdfdrive/RS%20Aggarwal%20Quantitative%20Aptitude%20%28PDFDrive%29.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+<div class="book">
+
+<h2>
+General Studies / జనరల్ స్టడీస్
+</h2>
+
+<p>
+Police GS Book / పోలీస్ GS పుస్తకం
+</p>
+
+<a href="https://archive.org/download/lucentgk_202003/LucentGK.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* GROUPS BOOKS */
+
+else if(goal=="groups"){
+
+output.innerHTML = `
+
+<div class="book-container">
+
+<div class="book">
+
+<h2>
+History / చరిత్ర
+</h2>
+
+<p>
+Groups History Book / గ్రూప్స్ చరిత్ర పుస్తకం
+</p>
+
+<a href="https://archive.org/download/indiashistory_202004/IndianHistory.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+<div class="book">
+
+<h2>
+Economy / ఆర్థిక వ్యవస్థ
+</h2>
+
+<p>
+Indian Economy Book / భారత ఆర్థిక వ్యవస్థ పుస్తకం
+</p>
+
+<a href="https://archive.org/download/IndianEconomy_202004/IndianEconomy.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* BANKING BOOKS */
+
+else if(goal=="banking"){
+
+output.innerHTML = `
+
+<div class="book-container">
+
+<div class="book">
+
+<h2>
+Quantitative Aptitude / గణిత సామర్థ్యం
+</h2>
+
+<p>
+Banking Maths Book / బ్యాంకింగ్ గణితం పుస్తకం
+</p>
+
+<a href="https://archive.org/download/rs-aggarwal-quantitative-aptitude-pdfdrive/RS%20Aggarwal%20Quantitative%20Aptitude%20%28PDFDrive%29.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+<div class="book">
+
+<h2>
+Reasoning / రీజనింగ్
+</h2>
+
+<p>
+Banking Reasoning Book / బ్యాంకింగ్ రీజనింగ్ పుస్తకం
+</p>
+
+<a href="https://ia800905.us.archive.org/24/items/analyticalreasoningbymkpandey/Analytical%20Reasoning%20by%20M%20K%20Pandey.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+/* RAILWAY BOOKS */
+
+else if(goal=="railway"){
+
+output.innerHTML = `
+
+<div class="book-container">
+
+<div class="book">
+
+<h2>
+Maths / గణితం
+</h2>
+
+<p>
+Railway Maths Book / రైల్వే గణితం పుస్తకం
+</p>
+
+<a href="https://archive.org/download/rs-aggarwal-quantitative-aptitude-pdfdrive/RS%20Aggarwal%20Quantitative%20Aptitude%20%28PDFDrive%29.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+<div class="book">
+
+<h2>
+Science / సైన్స్
+</h2>
+
+<p>
+Railway Science Book / రైల్వే సైన్స్ పుస్తకం
+</p>
+
+<a href="https://archive.org/download/GeneralScience_202004/GeneralScience.pdf" target="_blank">
+Open Book / పుస్తకం తెరువు
+</a>
+
+</div>
+
+</div>
+
+`;
+
+}
+
+else{
+
+output.innerHTML = `
+
+<h2 style="color:red; margin-top:30px;">
+Please Select Category / దయచేసి కేటగిరీ ఎంచుకోండి
+</h2>
+
+`;
+
+}
+
+}
+
+function goBack(){
+
+window.location.href="dashboard.php";
+
+}
+
+</script>
+
+</body>
+</html>
