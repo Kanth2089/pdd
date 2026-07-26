@@ -13,6 +13,10 @@ $result = $conn->query($sql);
 
 if($result->num_rows > 0){
 
+session_start();
+$row = $result->fetch_assoc();
+$_SESSION['username'] = $row['username'];
+
 ?>
 
 <!DOCTYPE html>
