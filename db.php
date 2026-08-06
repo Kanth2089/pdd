@@ -8,6 +8,9 @@ if ($conn->connect_error) {
     // If it's an API request (URL contains /api/), return JSON response
     if (isset($_SERVER['REQUEST_URI']) && strpos($_SERVER['REQUEST_URI'], '/api/') !== false) {
         header("Content-Type: application/json");
+        header("Access-Control-Allow-Origin: *");
+        header("Access-Control-Allow-Headers: *");
+        header("Access-Control-Allow-Methods: POST, GET, OPTIONS");
         echo json_encode(["status" => "error", "message" => "Database Connection Failed. Please make sure MySQL is started in XAMPP."]);
         exit();
     }
