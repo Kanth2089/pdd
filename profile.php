@@ -19,6 +19,11 @@ $_SESSION['language']="English";
 }
 
 $username = $_SESSION['username'];
+$displayName = $username;
+if (strpos($displayName, '@') !== false) {
+    $parts = explode('@', $displayName);
+    $displayName = $parts[0];
+}
 
 $language = $_SESSION['language'];
 
@@ -124,147 +129,65 @@ $performance = "Poor";
 
 <title>Profile</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
 <style>
-
-body{
-
-margin:0;
-
-font-family:Arial, "Noto Sans Telugu", sans-serif;
-
-background:#0f172a;
+.profile-box {
+    width: 100%;
+    max-width: 420px;
+    background: rgba(30, 41, 59, 0.7);
+    backdrop-filter: blur(16px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    padding: 40px 32px;
+    border-radius: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+    text-align: center;
 }
-
-/* PROFILE */
-
-.profile-box{
-
-width:320px;
-
-background:white;
-
-padding:20px;
-
-border-radius:20px;
-
-margin:20px;
-
-box-shadow:0 0 15px rgba(0,0,0,0.5);
+.profile-img {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 40px;
+    color: white;
+    margin: 0 auto 20px auto;
+    box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
 }
-
-/* IMAGE */
-
-.profile-img{
-
-width:80px;
-
-height:80px;
-
-border-radius:50%;
-
-background:#2563eb;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-
-font-size:40px;
-
-color:white;
-
-margin:auto;
+h2 {
+    color: #ffffff;
+    font-size: 24px;
+    margin-bottom: 20px;
 }
-
-/* TITLE */
-
-h2{
-
-text-align:center;
-
-margin-top:15px;
-
-color:#2563eb;
+.detail {
+    margin-top: 15px;
+    font-size: 16px;
+    color: #cbd5e1;
+    text-align: left;
+    background: rgba(15, 23, 42, 0.4);
+    padding: 12px 16px;
+    border-radius: 10px;
+    border: 1px solid rgba(255,255,255,0.05);
 }
-
-/* DETAILS */
-
-.detail{
-
-margin-top:15px;
-
-font-size:16px;
-
-color:#333;
+.back-btn {
+    display: block;
+    margin-top: 15px;
+    padding: 14px;
+    background: rgba(255, 255, 255, 0.08);
+    color: white;
+    text-align: center;
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 15px;
+    transition: background 0.2s;
+    border: 1px solid rgba(255, 255, 255, 0.05);
 }
-
-/* SELECT */
-
-select{
-
-width:100%;
-
-padding:12px;
-
-margin-top:15px;
-
-border-radius:10px;
-
-border:1px solid #ccc;
-
-font-size:16px;
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.15);
 }
-
-/* BUTTON */
-
-button{
-
-width:100%;
-
-padding:12px;
-
-margin-top:15px;
-
-background:#2563eb;
-
-color:white;
-
-border:none;
-
-border-radius:10px;
-
-font-size:16px;
-
-cursor:pointer;
-}
-
-button:hover{
-
-background:#1d4ed8;
-}
-
-/* BACK */
-
-.back-btn{
-
-display:block;
-
-margin-top:15px;
-
-padding:12px;
-
-background:red;
-
-color:white;
-
-text-align:center;
-
-text-decoration:none;
-
-border-radius:10px;
-}
-
 </style>
 
 </head>
@@ -327,7 +250,7 @@ echo "Name";
 
 :</b>
 
-<?php echo $username; ?>
+<?php echo $displayName; ?>
 
 </div>
 

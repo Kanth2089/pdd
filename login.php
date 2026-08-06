@@ -3,234 +3,115 @@
 include "db.php";
 
 $email = trim($_POST['email']);
-$password = trim($_POST['password']);
+$password = isset($_POST['password']) ? trim($_POST['password']) : '';
+$role = isset($_POST['role']) ? $_POST['role'] : 'student';
+$google_login = isset($_POST['google_login']) && $_POST['google_login'] === 'true';
 
-$sql = "SELECT * FROM users 
-WHERE email='$email' 
-AND password='$password'";
+$login_success = false;
+$username = "";
+$redirect_page = "dashboard.php";
 
-$result = $conn->query($sql);
+if ($role === 'admin') {
+    if ($email === 'siriyalasrikanth20@gmail.com' && ($google_login || $password === 'Kanth20')) {
+        $login_success = true;
+        $username = "Admin";
+        $redirect_page = "admin.html";
+    }
+} else {
+    if ($google_login) {
+        $sql = "SELECT * FROM users WHERE email='$email'";
+    } else {
+        $sql = "SELECT * FROM users WHERE email='$email' AND password='$password'";
+    }
+    $result = $conn->query($sql);
+    $userId = 0;
+    if($result && $result->num_rows > 0){
+        $row = $result->fetch_assoc();
+        $login_success = true;
+        $username = $row['username'];
+        $userId = $row['id'];
+    } else if ($google_login) {
+        // Auto register on Google Login
+        $username = explode('@', $email)[0];
+        $sqlInsert = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', 'google_auth_placeholder')";
+        if ($conn->query($sqlInsert) === TRUE) {
+            $login_success = true;
+            $userId = $conn->insert_id;
+        }
+    }
+}
 
-if($result->num_rows > 0){
-
-session_start();
-$row = $result->fetch_assoc();
-$_SESSION['username'] = $row['username'];
-
+if($login_success){
+    session_start();
+    $_SESSION['username'] = $username;
+    $_SESSION['role'] = $role;
+    $_SESSION['user_id'] = isset($userId) ? $userId : 0;
+    if ($google_login) {
+        header("Location: " . $redirect_page);
+        exit();
+    }
 ?>
-
 <!DOCTYPE html>
-<html lang="te">
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<title>Login Success</title>
-
-<style>
-
-body{
-
-    margin:0;
-    padding:0;
-
-    font-family: Arial, "Noto Sans Telugu", sans-serif;
-
-    background:#f4f6ff;
-
-    display:flex;
-    justify-content:center;
-    align-items:center;
-
-    height:100vh;
-}
-
-.box{
-
-    width:420px;
-
-    background:white;
-
-    padding:40px;
-
-    border-radius:15px;
-
-    text-align:center;
-
-    box-shadow:0 0 15px rgba(0,0,0,0.2);
-}
-
-h1{
-
-    color:green;
-
-    margin-bottom:20px;
-}
-
-.telugu{
-
-    font-size:28px;
-
-    font-weight:bold;
-
-    margin-bottom:25px;
-}
-
-button{
-
-    padding:12px 25px;
-
-    background:#4facfe;
-
-    color:white;
-
-    border:none;
-
-    border-radius:8px;
-
-    cursor:pointer;
-
-    font-size:16px;
-}
-
-button:hover{
-
-    background:#007bff;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Success</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .success-icon {
+            font-size: 48px;
+            color: #10b981;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
-
 <body>
+    <div class="box">
+        <div class="success-icon">✅</div>
+        <h1>Login Successful</h1>
+        <p class="subtitle">లాగిన్ విజయవంతమైంది</p>
+        <button onclick="goDashboard()">Go To Dashboard</button>
+    </div>
 
-<div class="box">
-
-<h1>
-✅ Login Successful
-</h1>
-
-<div class="telugu">
-లాగిన్ విజయవంతమైంది
-</div>
-
-<button onclick="goDashboard()">
-Go To Dashboard
-</button>
-
-</div>
-
-<script>
-
-function goDashboard(){
-
-    window.location.href="dashboard.php";
-}
-
-</script>
-
+    <script>
+    function goDashboard(){
+        window.location.href = "<?php echo $redirect_page; ?>";
+    }
+    // Auto redirect after 1.5 seconds
+    setTimeout(goDashboard, 1500);
+    </script>
 </body>
 </html>
-
 <?php
-
-}else{
-
+} else {
 ?>
-
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<meta charset="UTF-8">
-
-<title>Error</title>
-
-<style>
-
-body{
-
-    font-family:Arial;
-
-    background:#f4f6ff;
-
-    text-align:center;
-
-    padding-top:100px;
-}
-
-.box{
-
-    width:400px;
-
-    margin:auto;
-
-    background:white;
-
-    padding:40px;
-
-    border-radius:10px;
-}
-
-a{
-
-    text-decoration:none;
-
-    color:white;
-}
-
-button{
-
-    padding:12px 25px;
-
-    background:red;
-
-    color:white;
-
-    border:none;
-
-    border-radius:8px;
-
-    cursor:pointer;
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Error</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .error-icon {
+            font-size: 48px;
+            color: #ef4444;
+            margin-bottom: 20px;
+        }
+    </style>
 </head>
-
 <body>
-
-<div class="box">
-
-<h1>
-❌ Invalid Email or Password
-</h1>
-
-<h2>
-తప్పు ఈమెయిల్ లేదా పాస్‌వర్డ్
-</h2>
-
-<br>
-
-<button>
-
-<a href="login.html">
-
-Try Again
-
-</a>
-
-</button>
-
-</div>
-
+    <div class="box">
+        <div class="error-icon">❌</div>
+        <h1>Invalid Credentials</h1>
+        <p class="subtitle">తప్పు ఈమెయిల్ లేదా పాస్‌వర్డ్</p>
+        <button onclick="history.back()">Try Again</button>
+    </div>
 </body>
 </html>
-
 <?php
-
 }
-
 ?>

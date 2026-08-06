@@ -1,103 +1,60 @@
 <!DOCTYPE html>
-<html>
-
+<html lang="en">
 <head>
-
-<title>Add Books</title>
-
-<style>
-
-body{
-
-font-family:Arial;
-
-background:#f4f6ff;
-
-text-align:center;
-
-padding-top:50px;
-
-}
-
-.container{
-
-background:white;
-
-width:400px;
-
-margin:auto;
-
-padding:30px;
-
-border-radius:10px;
-
-}
-
-input,select{
-
-width:90%;
-
-padding:12px;
-
-margin:10px;
-
-}
-
-button{
-
-padding:12px 25px;
-
-background:#007bff;
-
-color:white;
-
-border:none;
-
-}
-
-</style>
-
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Books - Admin Portal</title>
+    <!-- Link Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border-radius: 14px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+            font-size: 24px;
+            color: #ffffff;
+        }
+    </style>
 </head>
-
 <body>
 
-<div class="container">
+    <div class="box">
+        <div class="brand-icon">📚</div>
+        <h2>Add Books</h2>
+        <p class="subtitle">Publish new resources for students</p>
 
-<h2>
-📚 Add Books
-</h2>
+        <form action="add_book.php" method="POST">
+            <select name="category" required>
+                <option value="" disabled selected>Select Category</option>
+                <option value="police">Police</option>
+                <option value="groups">Groups</option>
+                <option value="banking">Banking</option>
+                <option value="railway">Railway</option>
+            </select>
 
-<form action="add_book.php" method="POST">
+            <input 
+                type="text" 
+                name="book_name" 
+                placeholder="Book Name" 
+                required>
 
-<select name="category">
+            <input 
+                type="text" 
+                name="book_link" 
+                placeholder="Paste PDF Link" 
+                required>
 
-<option value="police">Police</option>
-
-<option value="groups">Groups</option>
-
-<option value="banking">Banking</option>
-
-<option value="railway">Railway</option>
-
-</select>
-
-<input type="text"
-name="book_name"
-placeholder="Book Name"
-required>
-
-<input type="text"
-name="book_link"
-placeholder="Paste PDF Link"
-required>
-
-<button type="submit">
-Add Book
-</button>
-
-</form>
-
-</div>
+            <button type="submit">Add Book</button>
+            <button type="button" class="secondary" onclick="window.location.href='dashboard.php'" style="margin-top: 10px;">Back to Dashboard</button>
+        </form>
+    </div>
 
 </body>
 </html>

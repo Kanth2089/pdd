@@ -1,12 +1,12 @@
 <?php
-$conn = new mysqli("localhost", "root", "", "study_app");
+include "db.php";
 
 if(isset($_POST['add'])) {
-    $name = $_POST['name'];
-    $pdf = $_POST['pdf'];
-    $goal = $_POST['goal'];
+    $name = $conn->real_escape_string($_POST['name']);
+    $pdf = $conn->real_escape_string($_POST['pdf']);
+    $goal = $conn->real_escape_string($_POST['goal']);
 
-    $conn->query("INSERT INTO books (name, pdf, goal) VALUES ('$name','$pdf','$goal')");
+    $conn->query("INSERT INTO books (book_name, book_link, category) VALUES ('$name','$pdf','$goal')");
     echo "Book Added Successfully!";
 }
 ?>

@@ -1,0 +1,11 @@
+studyapp.apk
+uploads/
+
+# Flutter ignores
+**/build/
+**/.dart_tool/
+**/.gradle/
+**/.idea/
+**/*.dill
+**/*.so
+**/*.apk

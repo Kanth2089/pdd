@@ -13,156 +13,93 @@ include "db.php";
 
 <title>Books</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1.2">
 <style>
-
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
+body {
+    background-image: linear-gradient(rgba(11, 15, 25, 0.92), rgba(11, 15, 25, 0.92)), url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    display: block;
+    padding: 60px 24px;
 }
-
-body{
-
-    font-family: Arial, "Noto Sans Telugu", sans-serif;
-
-    background-image:url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f');
-
-    background-size:cover;
-
-    background-position:center;
-
-    background-repeat:no-repeat;
-
-    min-height:100vh;
+.overlay {
+    max-width: 1040px;
+    margin: 0 auto;
+    text-align: center;
 }
-
-.overlay{
-
-    width:100%;
-
-    min-height:100vh;
-
-    background:rgba(0,0,0,0.75);
-
-    padding:40px;
-
-    text-align:center;
+h1 {
+    font-size: 40px;
+    margin-bottom: 24px;
+    color: #ffffff;
 }
-
-h1{
-
-    color:white;
-
-    font-size:50px;
-
-    margin-bottom:35px;
+select {
+    max-width: 400px;
+    margin: 0 auto 20px auto;
 }
-
-select{
-
-    width:420px;
-
-    padding:18px;
-
-    border:none;
-
-    border-radius:12px;
-
-    font-size:22px;
-
-    margin-bottom:25px;
+button {
+    width: auto;
+    padding: 14px 32px;
+    margin: 8px;
 }
-
-button{
-
-    padding:16px 35px;
-
-    margin:12px;
-
-    border:none;
-
-    border-radius:12px;
-
-    background:#4facfe;
-
-    color:white;
-
-    font-size:22px;
-
-    cursor:pointer;
+.book-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 28px;
+    margin-top: 48px;
 }
-
-button:hover{
-
-    background:#007bff;
+.book {
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 32px 24px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+    text-align: left;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 180px;
 }
-
-.book-container{
-
-    display:flex;
-
-    flex-wrap:wrap;
-
-    justify-content:center;
-
-    gap:30px;
-
-    margin-top:40px;
+.book:hover {
+    transform: translateY(-6px);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 15px 30px rgba(99, 102, 241, 0.15);
 }
-
-.book{
-
-    background:white;
-
-    width:320px;
-
-    padding:25px;
-
-    border-radius:15px;
-
-    box-shadow:0 0 20px rgba(0,0,0,0.5);
+.book h2 {
+    color: #ffffff;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
 }
-
-.book h2{
-
-    color:#007bff;
-
-    margin-bottom:15px;
-
-    font-size:28px;
+.book p {
+    font-size: 14px;
+    color: #94a3b8;
+    margin-bottom: 20px;
 }
-
-.book p{
-
-    font-size:20px;
-
-    margin:10px 0;
+.book a {
+    display: inline-block;
+    width: 100%;
+    margin-top: auto;
+    padding: 12px;
+    background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+    color: white;
+    text-decoration: none;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 600;
+    font-size: 14px;
+    box-shadow: 0 4px 10px rgba(79, 70, 229, 0.25);
+    transition: all 0.3s;
 }
-
-.book a{
-
-    display:inline-block;
-
-    margin-top:15px;
-
-    padding:12px 20px;
-
-    background:#007bff;
-
-    color:white;
-
-    text-decoration:none;
-
-    border-radius:10px;
-
-    font-size:18px;
+.book a:hover {
+    box-shadow: 0 6px 16px rgba(79, 70, 229, 0.45);
+    filter: brightness(1.15);
 }
-
-.book a:hover{
-
-    background:#0056b3;
-}
-
 </style>
 
 </head>
@@ -219,9 +156,9 @@ Show Books / పుస్తకాలు చూపించు
 
 if(isset($_GET['category'])){
 
-$category = $_GET['category'];
+$category = $conn->real_escape_string($_GET['category']);
 
-$sql = "SELECT * FROM books WHERE category='$category'";
+$sql = "SELECT * FROM books WHERE category LIKE '%$category%'";
 
 $result = $conn->query($sql);
 

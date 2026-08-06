@@ -2,258 +2,144 @@
 <html lang="en">
 
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - StudyApp</title>
+    <!-- Link Google Font -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-<meta charset="UTF-8">
+    <link rel="stylesheet" href="css/style.css?v=1.2">
+    <style>
+        .brand-icon {
+            width: 56px;
+            height: 56px;
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            border-radius: 16px;
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 20px;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
+            font-size: 26px;
+            color: #ffffff;
+            animation: pulse 2s infinite;
+        }
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+        .page-title {
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-weight: 800;
+            display: inline-block;
+        }
 
-<title>Register</title>
+        /* Style language select uniquely */
+        select#language {
+            margin-bottom: 24px;
+            background: rgba(15, 23, 42, 0.8);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 12px;
+            color: #ffffff;
+            padding: 10px 16px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            outline: none;
+            transition: all 0.3s;
+        }
 
-<style>
+        select#language:focus {
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+        }
 
-*{
-margin:0;
-padding:0;
-box-sizing:border-box;
-}
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+            }
 
-body{
+            50% {
+                transform: scale(1.05);
+            }
 
-font-family: Arial, "Noto Sans Telugu", sans-serif;
-
-background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
-
-background-size:cover;
-
-background-position:center;
-
-background-repeat:no-repeat;
-
-height:100vh;
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-}
-
-.overlay{
-
-width:100%;
-
-height:100%;
-
-background:rgba(0,0,0,0.7);
-
-display:flex;
-
-justify-content:center;
-
-align-items:center;
-}
-
-.container{
-
-background:white;
-
-padding:40px;
-
-border-radius:15px;
-
-width:400px;
-
-text-align:center;
-}
-
-h1{
-
-margin-bottom:20px;
-
-color:#007bff;
-}
-
-select,input{
-
-width:100%;
-
-padding:14px;
-
-margin-top:15px;
-
-border:1px solid #ccc;
-
-border-radius:10px;
-
-font-size:17px;
-}
-
-button{
-
-width:100%;
-
-padding:15px;
-
-margin-top:20px;
-
-background:#007bff;
-
-color:white;
-
-border:none;
-
-border-radius:10px;
-
-font-size:18px;
-
-cursor:pointer;
-}
-
-button:hover{
-
-background:#0056b3;
-}
-
-</style>
-
+            100% {
+                transform: scale(1);
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<div class="overlay">
-
-<div class="container">
-
-<h1 id="title">
-
-📚 Register
-
-</h1>
-
-<select id="language" onchange="changeLanguage()">
-
-<option value="english">
-
-English
-
-</option>
-
-<option value="telugu">
-
-తెలుగు
-
-</option>
-
-</select>
-
-<form action="register.php" method="POST" onsubmit="return validatePasswords()">
-
-<input type="text" name="username" id="username" placeholder="Enter Username" required>
-
-<input type="email" name="email" id="email" placeholder="Enter Email" required>
-
-<input type="password" name="password" id="password" placeholder="Enter Password" required>
-
-<input type="password" id="confirmPassword" placeholder="Confirm Password" required>
-
-<button type="submit" id="registerBtn">
-
-Register
-
-</button>
-
-</form>
-
-<p style="margin-top:20px;">
-
-<a href="login.html" id="loginText">
-
-Already Registered? Login
-
-</a>
-
-</p>
-
-</div>
-
-</div>
-
-<script>
-
-function validatePasswords(){
-
-let password = document.getElementById("password").value;
-
-let confirmPassword = document.getElementById("confirmPassword").value;
-
-let language = document.getElementById("language").value;
-
-if(password != confirmPassword){
-
-if(language=="english"){
-
-alert("Passwords do not match");
-
-}
-
-else{
-
-alert("పాస్‌వర్డ్‌లు సరిపోలలేదు");
-
-}
-
-return false;
-
-}
-
-return true;
-
-}
-
-function changeLanguage(){
-
-let lang = document.getElementById("language").value;
-
-if(lang=="telugu"){
-
-document.getElementById("title").innerHTML = "📚 నమోదు";
-
-document.getElementById("username").placeholder = "వినియోగదారు పేరు నమోదు చేయండి";
-
-document.getElementById("email").placeholder = "ఈమెయిల్ నమోదు చేయండి";
-
-document.getElementById("password").placeholder = "పాస్‌వర్డ్ నమోదు చేయండి";
-
-document.getElementById("confirmPassword").placeholder = "పాస్‌వర్డ్ నిర్ధారించండి";
-
-document.getElementById("registerBtn").innerHTML = "నమోదు";
-
-document.getElementById("loginText").innerHTML = "ఇప్పటికే నమోదు అయ్యారా? లాగిన్";
-
-}
-
-else{
-
-document.getElementById("title").innerHTML = "📚 Register";
-
-document.getElementById("username").placeholder = "Enter Username";
-
-document.getElementById("email").placeholder = "Enter Email";
-
-document.getElementById("password").placeholder = "Enter Password";
-
-document.getElementById("confirmPassword").placeholder = "Confirm Password";
-
-document.getElementById("registerBtn").innerHTML = "Register";
-
-document.getElementById("loginText").innerHTML = "Already Registered? Login";
-
-}
-
-}
-
-</script>
-
+    <div class="box">
+        <div class="brand-icon">🎓</div>
+        <h1 id="title" class="page-title">Register</h1>
+        <p class="subtitle" id="subtitleText">Create an account to start your learning journey</p>
+
+        <select id="language" onchange="changeLanguage()">
+            <option value="english">English</option>
+            <option value="telugu">తెలుగు</option>
+        </select>
+
+        <form action="register.php" method="POST" onsubmit="return validatePasswords()">
+            <input type="text" name="username" id="username" placeholder="Enter Username" required>
+
+            <input type="email" name="email" id="email" placeholder="Enter Email" required>
+
+            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+
+            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+
+            <button type="submit" id="registerBtn">Register</button>
+        </form>
+
+        <div class="link-container">
+            <a href="login.html" id="loginText">Already Registered? Login</a>
+        </div>
+    </div>
+
+    <script>
+        function validatePasswords() {
+            let password = document.getElementById("password").value;
+            let confirmPassword = document.getElementById("confirmPassword").value;
+            let language = document.getElementById("language").value;
+
+            if (password != confirmPassword) {
+                if (language == "english") {
+                    alert("Passwords do not match");
+                } else {
+                    alert("పాస్‌వర్డ్‌లు సరిపోలలేదు");
+                }
+                return false;
+            }
+            return true;
+        }
+
+        function changeLanguage() {
+            let lang = document.getElementById("language").value;
+
+            if (lang == "telugu") {
+                document.getElementById("title").innerHTML = "నమోదు";
+                document.getElementById("subtitleText").innerHTML = "మీ అభ్యాస ప్రయాణాన్ని ప్రారంభించడానికి ఖాతాను సృష్టించండి";
+                document.getElementById("username").placeholder = "వినియోగదారు పేరు నమోదు చేయండి";
+                document.getElementById("email").placeholder = "ఈమెయిల్ నమోదు చేయండి";
+                document.getElementById("password").placeholder = "పాస్‌వర్డ్ నమోదు చేయండి";
+                document.getElementById("confirmPassword").placeholder = "పాస్‌వర్డ్ నిర్ధారించండి";
+                document.getElementById("registerBtn").innerHTML = "నమోదు";
+                document.getElementById("loginText").innerHTML = "ఇప్పటికే నమోదు అయ్యారా? లాగిన్";
+            } else {
+                document.getElementById("title").innerHTML = "Register";
+                document.getElementById("subtitleText").innerHTML = "Create an account to start your learning journey";
+                document.getElementById("username").placeholder = "Enter Username";
+                document.getElementById("email").placeholder = "Enter Email";
+                document.getElementById("password").placeholder = "Enter Password";
+                document.getElementById("confirmPassword").placeholder = "Confirm Password";
+                document.getElementById("registerBtn").innerHTML = "Register";
+                document.getElementById("loginText").innerHTML = "Already Registered? Login";
+            }
+        }
+    </script>
 </body>
 
 </html>

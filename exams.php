@@ -23,106 +23,119 @@ if(isset($_GET['category'])){
 
 <title>Exams</title>
 
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css?v=1.2">
 <style>
-
-body{
-    margin:0;
-    font-family:Arial;
-    background:#f1f5f9;
+body {
+    display: block;
+    padding: 0;
+    background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.12), transparent 600px),
+                radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.12), transparent 600px),
+                #090d16;
 }
-
-.top{
-    background:#1e293b;
-    color:white;
-    padding:20px;
-    text-align:center;
-    font-size:30px;
-    font-weight:bold;
+.top {
+    background: rgba(17, 24, 39, 0.75);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    color: white;
+    padding: 24px;
+    text-align: center;
+    font-size: 32px;
+    font-weight: 800;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.25);
+    background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
 }
-
-.container{
-    width:90%;
-    max-width:1000px;
-    margin:auto;
-    margin-top:30px;
+.container {
+    width: 90%;
+    max-width: 900px;
+    margin: 40px auto;
 }
-
-select{
-    width:100%;
-    padding:15px;
-    border-radius:10px;
-    font-size:18px;
+select {
+    max-width: 100%;
 }
-
-button{
-    width:100%;
-    padding:15px;
-    margin-top:15px;
-    border:none;
-    border-radius:10px;
-    background:#2563eb;
-    color:white;
-    font-size:18px;
-    cursor:pointer;
+.question-card {
+    background: rgba(17, 24, 39, 0.65);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    padding: 36px;
+    margin-top: 28px;
+    border-radius: 24px;
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.3);
 }
-
-.question-card{
-    background:white;
-    padding:25px;
-    margin-top:25px;
-    border-radius:20px;
-    box-shadow:0 0 10px rgba(0,0,0,0.1);
+.question {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+    color: #ffffff;
 }
-
-.question{
-    font-size:22px;
-    font-weight:bold;
-    margin-bottom:20px;
+.option {
+    display: block;
+    padding: 16px 20px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 14px;
+    margin-bottom: 16px;
+    cursor: pointer;
+    font-size: 16px;
+    color: #cbd5e1;
+    background: rgba(15, 23, 42, 0.4);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-.option{
-    display:block;
-    padding:15px;
-    border:2px solid #cbd5e1;
-    border-radius:10px;
-    margin-bottom:15px;
-    cursor:pointer;
-    font-size:18px;
+.option:hover {
+    background: rgba(99, 102, 241, 0.15);
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #ffffff;
+    transform: translateX(4px);
 }
-
-.option:hover{
-    background:#dbeafe;
+.option input[type="radio"] {
+    margin-right: 12px;
+    accent-color: #6366f1;
 }
-
-.correct{
-    background:#dcfce7 !important;
-    border-color:green !important;
+.correct {
+    background: rgba(16, 185, 129, 0.12) !important;
+    border-color: #10b981 !important;
+    color: #34d399 !important;
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
 }
-
-.wrong{
-    background:#fee2e2 !important;
-    border-color:red !important;
+.wrong {
+    background: rgba(244, 63, 94, 0.12) !important;
+    border-color: #f43f5e !important;
+    color: #fda4af !important;
+    box-shadow: 0 0 12px rgba(244, 63, 94, 0.2);
 }
-
-.explanation{
-    margin-top:15px;
-    padding:15px;
-    border-radius:10px;
-    background:#f8fafc;
-    line-height:28px;
-    font-size:17px;
+.explanation {
+    margin-top: 24px;
+    padding: 18px;
+    border-radius: 14px;
+    background: rgba(15, 23, 42, 0.7);
+    line-height: 28px;
+    font-size: 15px;
+    color: #94a3b8;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    animation: slideUp 0.4s ease;
 }
-
-.back{
-    display:inline-block;
-    margin-top:30px;
-    padding:15px 25px;
-    background:red;
-    color:white;
-    text-decoration:none;
-    border-radius:10px;
+.back {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 14px 28px;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    text-decoration: none;
+    border-radius: 14px;
+    margin-top: 32px;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    font-weight: 600;
+    transition: all 0.3s;
 }
-
+.back:hover {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.15);
+    transform: translateY(-2px);
+}
 </style>
 
 </head>
