@@ -17,7 +17,7 @@ jobs:
       with:
         node-version: 18
     - name: Install & Run Web Tests
-      working-directory: web_testing_node
+      working-directory: Srikanth-Study-main/web_testing_node
       run: |-
         npm install
         npm test
@@ -25,7 +25,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: web-report
-        path: reports/*.xlsx
+        path: Srikanth-Study-main/reports/Studyt_Web_Platform_Analysis.xlsx
 
   mobile-appium-python:
     name: Appium Mobile E2E (500 Cases)
@@ -37,7 +37,7 @@ jobs:
       with:
         python-version: '3.10'
     - name: Install & Run Mobile Tests
-      working-directory: mobile_testing_python
+      working-directory: Srikanth-Study-main/mobile_testing_python
       run: |-
         pip install -r requirements.txt
         export PYTHONPATH=$PYTHONPATH:.
@@ -46,7 +46,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: mobile-report
-        path: reports/*.xlsx
+        path: Srikanth-Study-main/reports/Studyt_Mobile_Platform_Analysis.xlsx
 
   load-testing:
     name: Performance Load Testing (500 Cases)
@@ -58,7 +58,7 @@ jobs:
       with:
         node-version: 18
     - name: Install & Run Load Tests
-      working-directory: load_tests
+      working-directory: Srikanth-Study-main/load_tests
       run: |-
         npm install
         npm test
@@ -66,7 +66,7 @@ jobs:
       uses: actions/upload-artifact@v4
       with:
         name: load-report
-        path: reports/*.xlsx
+        path: Srikanth-Study-main/reports/Studyt_Load_Platform_Analysis.xlsx
 
   master-excel-report:
     name: Aggregated Master Excel Report
