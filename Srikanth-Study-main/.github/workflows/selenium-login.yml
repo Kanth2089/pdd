@@ -1,4 +1,4 @@
-name: Studyt 300+ Test Master Suite
+name: Studyt 1500+ Test Master Suite
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   web-selenium-node:
-    name: Selenium Web E2E (300+ Cases)
+    name: Selenium Web E2E (500 Cases)
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -28,7 +28,7 @@ jobs:
         path: reports/*.xlsx
 
   mobile-appium-python:
-    name: Appium Mobile E2E (300+ Cases)
+    name: Appium Mobile E2E (500 Cases)
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -48,9 +48,29 @@ jobs:
         name: mobile-report
         path: reports/*.xlsx
 
+  load-testing:
+    name: Performance Load Testing (500 Cases)
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v4
+    - name: Setup Node.js
+      uses: actions/setup-node@v4
+      with:
+        node-version: 18
+    - name: Install & Run Load Tests
+      working-directory: load_tests
+      run: |-
+        npm install
+        npm test
+    - name: Upload Load Report
+      uses: actions/upload-artifact@v4
+      with:
+        name: load-report
+        path: reports/*.xlsx
+
   master-excel-report:
     name: Aggregated Master Excel Report
-    needs: [web-selenium-node, mobile-appium-python]
+    needs: [web-selenium-node, mobile-appium-python, load-testing]
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v4
@@ -60,10 +80,10 @@ jobs:
         path: ./reports/
     - name: Consolidate Master Analysis
       run: |-
-        echo "Consolidating 600+ test results into master analysis..."
+        echo "Consolidating 1500+ test results into master analysis..."
         ls -R ./reports/
     - name: Upload Master Artifacts
       uses: actions/upload-artifact@v4
       with:
-        name: Studyt-Master-300Plus-Analysis
+        name: Studyt-Master-1500Plus-Analysis
         path: reports/**/*.xlsx

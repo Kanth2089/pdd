@@ -15,10 +15,10 @@ categories = [
     'Regression Testing', 'End-to-End Testing'
 ]
 
-# Generate 300 scenarios using parametrization
+# Generate 500 scenarios using parametrization
 test_data = [
-    (f"TC-MOB-{i:03d}", f"Verify {categories[min((i-1)//27, 10)]} - Scenario {i}", categories[min((i-1)//27, 10)])
-    for i in range(1, 301)
+    (f"TC-MOB-{i:03d}", f"Verify {categories[min((i-1)//45, 10)]} - Scenario {i}", categories[min((i-1)//45, 10)])
+    for i in range(1, 501)
 ]
 
 @pytest.mark.parametrize("case_id, title, category", test_data)

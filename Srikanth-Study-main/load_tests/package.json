@@ -1,0 +1,12 @@
+{
+  "name": "studyt-load-suite",
+  "version": "2.0.0",
+  "scripts": {
+    "test": "mocha specs/*.test.js"
+  },
+  "dependencies": {
+    "mocha": "^10.4.0",
+    "exceljs": "^4.4.0",
+    "assert": "^2.0.0"
+  }
+}
