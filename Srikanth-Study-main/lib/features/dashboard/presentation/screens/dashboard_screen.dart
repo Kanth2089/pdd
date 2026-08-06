@@ -421,7 +421,7 @@ class _ActiveTaskWidgetState extends State<_ActiveTaskWidget> {
     try {
       final parts = day.time.split(' - ');
       if (parts.length != 2) return false;
-      final format = DateFormat('hh:mm a');
+      final format = DateFormat('h:mm a');
       final endTimeOfDay = TimeOfDay.fromDateTime(format.parse(parts[1]));
       final endDateTime = DateTime(now.year, now.month, now.day, endTimeOfDay.hour, endTimeOfDay.minute);
       return now.isBefore(endDateTime);
@@ -433,7 +433,7 @@ class _ActiveTaskWidgetState extends State<_ActiveTaskWidget> {
   Duration _getRemainingTime(TimetableDay day, DateTime now) {
     try {
       final parts = day.time.split(' - ');
-      final format = DateFormat('hh:mm a');
+      final format = DateFormat('h:mm a');
       final endTimeOfDay = TimeOfDay.fromDateTime(format.parse(parts[1]));
       var endDateTime = DateTime(now.year, now.month, now.day, endTimeOfDay.hour, endTimeOfDay.minute);
       if (endDateTime.isBefore(now)) {
@@ -464,7 +464,7 @@ class _ActiveTaskWidgetState extends State<_ActiveTaskWidget> {
     }
 
     final parts = displayTask.time.split(' - ');
-    final format = DateFormat('hh:mm a');
+    final format = DateFormat('h:mm a');
     final startTimeOfDay = TimeOfDay.fromDateTime(format.parse(parts[0]));
     final startDateTime = DateTime(_now.year, _now.month, _now.day, startTimeOfDay.hour, startTimeOfDay.minute);
     
