@@ -19,8 +19,13 @@ import 'features/auth/presentation/screens/login_screen.dart';
 import 'features/auth/presentation/screens/email_verification_screen.dart';
 import 'features/dashboard/presentation/screens/dashboard_screen.dart';
 
+import 'core/constants/api_config.dart';
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // Load custom API server IP address from storage
+  await ApiConfig.loadCustomIP();
 
   // Initialize notifications
   await NotificationService().init();

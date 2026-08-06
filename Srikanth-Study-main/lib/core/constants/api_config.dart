@@ -1,12 +1,39 @@
 import 'package:flutter/foundation.dart';
 
+import 'package:shared_preferences/shared_preferences.dart';
+
 class ApiConfig {
+  static String? _customIP;
+
+  static String get customIP => _customIP ?? '10.43.75.33';
+
+  static set customIP(String val) {
+    _customIP = val;
+  }
+
+  // Load custom IP from SharedPreferences
+  static Future<void> loadCustomIP() async {
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      _customIP = prefs.getString('custom_api_ip');
+    } catch (_) {}
+  }
+
+  // Save custom IP to SharedPreferences
+  static Future<void> saveCustomIP(String val) async {
+    try {
+      _customIP = val;
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setString('custom_api_ip', val);
+    } catch (_) {}
+  }
+
   static String get baseUrl {
     if (kIsWeb) {
       final host = Uri.base.host.isNotEmpty ? Uri.base.host : 'localhost';
       return 'http://$host/studyapp/api';
     }
-    // Updated to the current local Wi-Fi IP for emulator/physical devices
-    return 'http://10.43.75.33/studyapp/api';
+    // Mobile uses the custom (or default) IP address
+    return 'http://$customIP/studyapp/api';
   }
 }

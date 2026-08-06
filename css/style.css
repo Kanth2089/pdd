@@ -149,14 +149,14 @@ button:active, .btn:active {
 }
 
 /* SECONDARY BUTTONS */
-button.secondary, .btn-secondary, button:first-of-type {
+button.secondary, .btn-secondary {
     background: rgba(255, 255, 255, 0.06);
     color: #f1f5f9;
     box-shadow: none;
     border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
-button.secondary:hover, .btn-secondary:hover, button:first-of-type:hover {
+button.secondary:hover, .btn-secondary:hover {
     background: rgba(255, 255, 255, 0.12);
     border-color: rgba(255, 255, 255, 0.15);
     box-shadow: none;
