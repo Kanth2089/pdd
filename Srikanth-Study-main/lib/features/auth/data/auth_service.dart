@@ -1,11 +1,15 @@
 import 'dart:convert';
 import 'package:dio/dio.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/constants/api_config.dart';
 import '../domain/user_model.dart';
 
 class AuthService {
   final Dio _dio = Dio();
+  final GoogleSignIn _googleSignIn = GoogleSignIn(
+    scopes: ['email', 'profile'],
+  );
 
   // Sign in
   Future<UserModel?> signIn(String email, String password) async {
@@ -56,12 +60,28 @@ class AuthService {
   }
 
   // Sign in with Google
-  Future<UserModel?> signInWithGoogle(String email) async {
+  Future<UserModel?> signInWithGoogle([String? customEmail]) async {
     try {
+      String emailAddress;
+      String? displayName;
+      
+      if (customEmail != null && customEmail.isNotEmpty) {
+        emailAddress = customEmail.trim();
+      } else {
+        // Trigger official Google Sign-In flow
+        final GoogleSignInAccount? googleUser = await _googleSignIn.signIn();
+        if (googleUser == null) {
+          // User cancelled the flow
+          return null;
+        }
+        emailAddress = googleUser.email;
+        displayName = googleUser.displayName;
+      }
+
       final response = await _dio.post(
         '${ApiConfig.baseUrl}/login.php',
         data: {
-          'email': email.trim(),
+          'email': emailAddress,
           'google_login': true,
         },
       );
@@ -72,8 +92,8 @@ class AuthService {
           final userJson = resData['user'];
           final userModel = UserModel(
             uid: userJson['id'].toString(),
-            name: userJson['username'] ?? 'User',
-            email: userJson['email'] ?? email.trim(),
+            name: userJson['username'] ?? displayName ?? 'User',
+            email: userJson['email'] ?? emailAddress,
             selectedGoal: 'Police SI',
             studyStreak: 1,
             accuracyPercentage: 0.0,

@@ -56,11 +56,7 @@ class StudyTimetableApp extends StatelessWidget {
           if (authProvider.isLoading) {
             homeScreen = const _SplashScreen();
           } else if (authProvider.isAuthenticated) {
-            if (authProvider.isEmailVerified) {
-              homeScreen = const DashboardScreen();
-            } else {
-              homeScreen = const EmailVerificationScreen();
-            }
+            homeScreen = const DashboardScreen();
           } else {
             homeScreen = const LoginScreen();
           }

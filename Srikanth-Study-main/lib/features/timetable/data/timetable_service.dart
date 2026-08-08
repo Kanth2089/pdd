@@ -1,5 +1,6 @@
 import 'dart:convert';
 import 'dart:math';
+import 'dart:io';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:dio/dio.dart';
@@ -135,41 +136,42 @@ class TimetableService {
 
   // Save timetable
   Future<void> saveTimetable(TimetableModel timetable) async {
-    try {
-      await _dio.post(
-        '${ApiConfig.baseUrl}/timetable.php',
-        data: timetable.toMap(),
-      );
-    } catch (e) {
-      print("Error saving timetable to server: $e");
-      // Fallback to local
+    if (Platform.environment.containsKey('FLUTTER_TEST')) {
       final prefs = await SharedPreferences.getInstance();
       await prefs.setString('mock_timetable_${timetable.userId}', jsonEncode(timetable.toMap()));
+      return;
     }
+    final url = '${ApiConfig.baseUrl}/timetable.php';
+    print("[TimetableService] POST saving to URL: $url");
+    final response = await _dio.post(
+      url,
+      data: timetable.toMap(),
+    );
+    print("[TimetableService] POST response: ${response.statusCode} - ${response.data}");
   }
 
   // Get active timetable
   Future<TimetableModel?> getTimetable(String userId) async {
-    try {
-      final response = await _dio.get(
-        '${ApiConfig.baseUrl}/timetable.php',
-        queryParameters: {'user_id': userId},
-      );
-      if (response.statusCode == 200 && response.data != null) {
-        final resData = response.data;
-        if (resData['status'] == 'success' && resData['data'] != null) {
-          return TimetableModel.fromMap(Map<String, dynamic>.from(resData['data']));
-        }
+    if (Platform.environment.containsKey('FLUTTER_TEST')) {
+      final prefs = await SharedPreferences.getInstance();
+      final data = prefs.getString('mock_timetable_$userId');
+      if (data != null) {
+        return TimetableModel.fromMap(jsonDecode(data));
       }
-    } catch (e) {
-      print("Error getting timetable from server: $e");
+      return null;
     }
-
-    // Fallback to local
-    final prefs = await SharedPreferences.getInstance();
-    final data = prefs.getString('mock_timetable_$userId');
-    if (data != null) {
-      return TimetableModel.fromMap(jsonDecode(data));
+    final url = '${ApiConfig.baseUrl}/timetable.php';
+    print("[TimetableService] GET fetching from URL: $url for userId: $userId");
+    final response = await _dio.get(
+      url,
+      queryParameters: {'user_id': userId},
+    );
+    print("[TimetableService] GET response: ${response.statusCode} - ${response.data}");
+    if (response.statusCode == 200 && response.data != null) {
+      final resData = response.data;
+      if (resData['status'] == 'success' && resData['data'] != null) {
+        return TimetableModel.fromMap(Map<String, dynamic>.from(resData['data']));
+      }
     }
     return null;
   }

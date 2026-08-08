@@ -57,7 +57,7 @@ class AuthProvider extends ChangeNotifier {
   }
 
   // Sign In with Google
-  Future<bool> loginWithGoogle(String email) async {
+  Future<bool> loginWithGoogle([String? email]) async {
     _isLoading = true;
     _errorMessage = null;
     notifyListeners();
@@ -88,14 +88,15 @@ class AuthProvider extends ChangeNotifier {
     _errorMessage = null;
     notifyListeners();
     try {
-      _currentUser = await _authService.register(
+      final user = await _authService.register(
         name: name,
         email: email,
         password: password,
         selectedGoal: selectedGoal,
       );
-      if (_currentUser != null) {
-        _isEmailVerified = await _authService.isEmailVerified();
+      if (user != null) {
+        // Clear local session saved by authService.register to avoid auto-login
+        await _authService.signOut();
         return true;
       }
       return false;

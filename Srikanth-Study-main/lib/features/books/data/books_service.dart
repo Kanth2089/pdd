@@ -64,18 +64,35 @@ class BooksService {
 
   // Retrieve absolute path from relative stored path
   Future<String> getAbsolutePath(String relativePath) async {
-    if (relativePath.startsWith('http://') || relativePath.startsWith('https://') || relativePath.startsWith('data:')) {
-      return relativePath;
+    String path = relativePath.trim().replaceAll('\\', '/');
+
+    // If it contains a reference to the htdocs/studyapp server folder, extract the relative path
+    if (path.contains('htdocs/studyapp/')) {
+      final parts = path.split('htdocs/studyapp/');
+      if (parts.length > 1) {
+        path = parts[1];
+      }
+    } else if (path.contains('htdocs/')) {
+      final parts = path.split('htdocs/');
+      if (parts.length > 1) {
+        path = parts[1];
+      }
     }
-    if (relativePath.isNotEmpty && 
-        !relativePath.startsWith('/') && 
-        !relativePath.contains(':\\') && 
-        !relativePath.contains(':/')) {
+
+    // Remove leading slash if any
+    if (path.startsWith('/')) {
+      path = path.substring(1);
+    }
+
+    if (path.startsWith('http://') || path.startsWith('https://') || path.startsWith('data:')) {
+      return path;
+    }
+    if (path.isNotEmpty && !path.contains(':/')) {
       final serverBase = ApiConfig.baseUrl.replaceAll('/api', '');
-      return '$serverBase/$relativePath';
+      return '$serverBase/$path';
     }
     final appDir = await getApplicationDocumentsDirectory();
-    return p.join(appDir.path, relativePath);
+    return p.join(appDir.path, path);
   }
 
   // Initialize books (noop in shared DB mode)

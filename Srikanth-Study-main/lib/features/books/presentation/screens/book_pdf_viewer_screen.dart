@@ -35,13 +35,33 @@ class _BookPdfViewerScreenState extends State<BookPdfViewerScreen> {
   }
 
   Future<void> _resolvePdfPath() async {
-    String pdfUrl = widget.book.pdfUrl;
+    String pdfUrl = widget.book.pdfUrl.trim();
+
+    // Normalize backslashes to forward slashes
+    pdfUrl = pdfUrl.replaceAll('\\', '/');
+
+    // If it contains a reference to the htdocs/studyapp server folder, extract the relative path
+    if (pdfUrl.contains('htdocs/studyapp/')) {
+      final parts = pdfUrl.split('htdocs/studyapp/');
+      if (parts.length > 1) {
+        pdfUrl = parts[1];
+      }
+    } else if (pdfUrl.contains('htdocs/')) {
+      final parts = pdfUrl.split('htdocs/');
+      if (parts.length > 1) {
+        pdfUrl = parts[1];
+      }
+    }
+
+    // Remove leading slash if any
+    if (pdfUrl.startsWith('/')) {
+      pdfUrl = pdfUrl.substring(1);
+    }
+
     if (pdfUrl.isNotEmpty && 
         !pdfUrl.startsWith('http://') && 
         !pdfUrl.startsWith('https://') && 
         !pdfUrl.startsWith('data:') && 
-        !pdfUrl.startsWith('/') && 
-        !pdfUrl.contains(':\\') && 
         !pdfUrl.contains(':/')) {
       final serverBase = ApiConfig.baseUrl.replaceAll('/api', '');
       pdfUrl = '$serverBase/$pdfUrl';

@@ -1,4 +1,6 @@
+import 'dart:convert';
 import 'package:flutter/material.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../data/timetable_service.dart';
 import '../../domain/timetable_model.dart';
 
@@ -8,6 +10,7 @@ class TimetableProvider extends ChangeNotifier {
   TimetableModel? _activeTimetable;
   bool _isLoading = false;
   String? _errorMessage;
+  bool _isOfflineMode = false;
 
   DateTime? _startDate = DateTime.now();
   DateTime? _endDate = DateTime.now().add(const Duration(days: 30));
@@ -16,6 +19,7 @@ class TimetableProvider extends ChangeNotifier {
   TimetableModel? get activeTimetable => _activeTimetable;
   bool get isLoading => _isLoading;
   String? get errorMessage => _errorMessage;
+  bool get isOfflineMode => _isOfflineMode;
 
   DateTime? get startDate => _startDate;
   DateTime? get endDate => _endDate;
@@ -36,10 +40,17 @@ class TimetableProvider extends ChangeNotifier {
     notifyListeners();
   }
 
+  // Helper to save offline local timetable
+  Future<void> _saveOffline(TimetableModel timetable) async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setString('mock_timetable_${timetable.userId}', jsonEncode(timetable.toMap()));
+  }
+
   // Load user active timetable
   Future<void> loadActiveTimetable(String userId) async {
     _isLoading = true;
     _errorMessage = null;
+    _isOfflineMode = false;
     notifyListeners();
     try {
       _activeTimetable = await _timetableService.getTimetable(userId);
@@ -49,7 +60,18 @@ class TimetableProvider extends ChangeNotifier {
         _selectedExamCategory = _activeTimetable!.examCategory;
       }
     } catch (e) {
-      _errorMessage = e.toString();
+      _isOfflineMode = true;
+      print("[TimetableProvider] Server unreachable: $e. Falling back to local offline timetable.");
+      final prefs = await SharedPreferences.getInstance();
+      final data = prefs.getString('mock_timetable_$userId');
+      if (data != null) {
+        _activeTimetable = TimetableModel.fromMap(jsonDecode(data));
+        if (_activeTimetable != null) {
+          _startDate = DateTime.tryParse(_activeTimetable!.startDate) ?? _startDate;
+          _endDate = DateTime.tryParse(_activeTimetable!.endDate) ?? _endDate;
+          _selectedExamCategory = _activeTimetable!.examCategory;
+        }
+      }
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -86,10 +108,21 @@ class TimetableProvider extends ChangeNotifier {
         langCode: langCode,
         isRandomAI: isRandomAI,
       );
+      _isOfflineMode = false;
       return true;
     } catch (e) {
-      _errorMessage = e.toString();
-      return false;
+      _isOfflineMode = true;
+      print("[TimetableProvider] Server unreachable during generate. Generating locally.");
+      _activeTimetable = await _timetableService.generateTimetable(
+        userId: userId,
+        examCategory: _selectedExamCategory,
+        startDate: _startDate!,
+        endDate: _endDate!,
+        langCode: langCode,
+        isRandomAI: isRandomAI,
+      );
+      await _saveOffline(_activeTimetable!);
+      return true;
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -101,11 +134,26 @@ class TimetableProvider extends ChangeNotifier {
     if (_activeTimetable == null) return;
     try {
       await _timetableService.toggleDayCompletion(_activeTimetable!, dayIndex);
-      // reload
       _activeTimetable = await _timetableService.getTimetable(_activeTimetable!.userId);
+      _isOfflineMode = false;
       notifyListeners();
     } catch (e) {
-      _errorMessage = e.toString();
+      _isOfflineMode = true;
+      final updatedDays = List<TimetableDay>.from(_activeTimetable!.days);
+      final day = updatedDays[dayIndex];
+      updatedDays[dayIndex] = day.copyWith(
+        isCompleted: !day.isCompleted,
+        status: !day.isCompleted ? 'Completed' : 'Pending',
+      );
+      _activeTimetable = TimetableModel(
+        id: _activeTimetable!.id,
+        userId: _activeTimetable!.userId,
+        examCategory: _activeTimetable!.examCategory,
+        startDate: _activeTimetable!.startDate,
+        endDate: _activeTimetable!.endDate,
+        days: updatedDays,
+      );
+      await _saveOffline(_activeTimetable!);
       notifyListeners();
     }
   }
@@ -126,12 +174,36 @@ class TimetableProvider extends ChangeNotifier {
         );
         await _timetableService.saveTimetable(newTimetable);
         _activeTimetable = newTimetable;
+        _isOfflineMode = false;
       } else {
         await _timetableService.addDay(_activeTimetable!, entry);
         _activeTimetable = await _timetableService.getTimetable(_activeTimetable!.userId);
+        _isOfflineMode = false;
       }
     } catch (e) {
-      _errorMessage = e.toString();
+      _isOfflineMode = true;
+      print("[TimetableProvider] Server unreachable during add entry. Saving locally.");
+      if (_activeTimetable == null) {
+        _activeTimetable = TimetableModel(
+          id: "timetable_${userId}_${DateTime.now().millisecondsSinceEpoch}",
+          userId: userId,
+          examCategory: 'Custom',
+          startDate: entry.date,
+          endDate: entry.date,
+          days: [entry],
+        );
+      } else {
+        final updatedDays = List<TimetableDay>.from(_activeTimetable!.days)..add(entry);
+        _activeTimetable = TimetableModel(
+          id: _activeTimetable!.id,
+          userId: _activeTimetable!.userId,
+          examCategory: _activeTimetable!.examCategory,
+          startDate: _activeTimetable!.startDate,
+          endDate: _activeTimetable!.endDate,
+          days: updatedDays,
+        );
+      }
+      await _saveOffline(_activeTimetable!);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -146,8 +218,21 @@ class TimetableProvider extends ChangeNotifier {
       notifyListeners();
       await _timetableService.editDay(_activeTimetable!, index, entry);
       _activeTimetable = await _timetableService.getTimetable(_activeTimetable!.userId);
+      _isOfflineMode = false;
     } catch (e) {
-      _errorMessage = e.toString();
+      _isOfflineMode = true;
+      print("[TimetableProvider] Server unreachable during edit. Editing locally.");
+      final updatedDays = List<TimetableDay>.from(_activeTimetable!.days);
+      updatedDays[index] = entry;
+      _activeTimetable = TimetableModel(
+        id: _activeTimetable!.id,
+        userId: _activeTimetable!.userId,
+        examCategory: _activeTimetable!.examCategory,
+        startDate: _activeTimetable!.startDate,
+        endDate: _activeTimetable!.endDate,
+        days: updatedDays,
+      );
+      await _saveOffline(_activeTimetable!);
     } finally {
       _isLoading = false;
       notifyListeners();
@@ -162,8 +247,20 @@ class TimetableProvider extends ChangeNotifier {
       notifyListeners();
       await _timetableService.deleteDay(_activeTimetable!, index);
       _activeTimetable = await _timetableService.getTimetable(_activeTimetable!.userId);
+      _isOfflineMode = false;
     } catch (e) {
-      _errorMessage = e.toString();
+      _isOfflineMode = true;
+      print("[TimetableProvider] Server unreachable during delete. Deleting locally.");
+      final updatedDays = List<TimetableDay>.from(_activeTimetable!.days)..removeAt(index);
+      _activeTimetable = TimetableModel(
+        id: _activeTimetable!.id,
+        userId: _activeTimetable!.userId,
+        examCategory: _activeTimetable!.examCategory,
+        startDate: _activeTimetable!.startDate,
+        endDate: _activeTimetable!.endDate,
+        days: updatedDays,
+      );
+      await _saveOffline(_activeTimetable!);
     } finally {
       _isLoading = false;
       notifyListeners();

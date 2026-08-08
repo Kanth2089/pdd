@@ -179,43 +179,69 @@ class _TimetableScreenState extends State<TimetableScreen> {
                   final daysForDate = timetableProvider.activeTimetable?.days.where((d) => d.date == dateStr).toList() ?? [];
                   
                   if (daysForDate.isEmpty) {
-                    return Center(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+                    return RefreshIndicator(
+                      onRefresh: () async {
+                        final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                        if (authProvider.currentUser != null) {
+                          await Provider.of<TimetableProvider>(context, listen: false)
+                              .loadActiveTimetable(authProvider.currentUser!.uid);
+                        }
+                      },
+                      child: ListView(
+                        physics: const AlwaysScrollableScrollPhysics(),
                         children: [
-                          const Icon(Icons.event_busy, size: 64, color: AppColors.border),
-                          const SizedBox(height: 16),
-                          const Text("No tasks scheduled for this day.", style: TextStyle(color: AppColors.textSecondary)),
-                          const SizedBox(height: 8),
-                          TextButton.icon(
-                            onPressed: () => _showAddScheduleModal(context, _selectedDate),
-                            icon: const Icon(Icons.add),
-                            label: const Text("Schedule a Task", style: TextStyle(color: AppColors.primary)),
+                          SizedBox(
+                            height: MediaQuery.of(context).size.height * 0.5,
+                            child: Center(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  const Icon(Icons.event_busy, size: 64, color: AppColors.border),
+                                  const SizedBox(height: 16),
+                                  const Text("No tasks scheduled for this day.", style: TextStyle(color: AppColors.textSecondary)),
+                                  const SizedBox(height: 8),
+                                  TextButton.icon(
+                                    onPressed: () => _showAddScheduleModal(context, _selectedDate),
+                                    icon: const Icon(Icons.add),
+                                    label: const Text("Schedule a Task", style: TextStyle(color: AppColors.primary)),
+                                  ),
+                                ],
+                              ),
+                            ),
                           ),
                         ],
                       ),
                     );
                   }
 
-                  return ListView.builder(
-                    padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
-                    itemCount: daysForDate.length,
-                    itemBuilder: (context, index) {
-                      final item = daysForDate[index];
-                      // Cycle through some nice colors
-                      final colors = [AppColors.accentOrange, Colors.purple, AppColors.accentGreen, AppColors.accentBlue];
-                      final color = colors[index % colors.length];
-                      
-                      return _buildTimelineItem(
-                        time: item.time,
-                        subject: item.subject,
-                        topic: item.topic,
-                        color: color,
-                        icon: Icons.menu_book_outlined,
-                        isCompleted: item.status == 'Completed' || item.isCompleted,
-                        isCurrent: index == 0 && !item.isCompleted, // simple mock for current task
-                      );
+                  return RefreshIndicator(
+                    onRefresh: () async {
+                      final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                      if (authProvider.currentUser != null) {
+                        await Provider.of<TimetableProvider>(context, listen: false)
+                            .loadActiveTimetable(authProvider.currentUser!.uid);
+                      }
                     },
+                    child: ListView.builder(
+                      padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 8),
+                      itemCount: daysForDate.length,
+                      itemBuilder: (context, index) {
+                        final item = daysForDate[index];
+                        // Cycle through some nice colors
+                        final colors = [AppColors.accentOrange, Colors.purple, AppColors.accentGreen, AppColors.accentBlue];
+                        final color = colors[index % colors.length];
+                        
+                        return _buildTimelineItem(
+                          time: item.time,
+                          subject: item.subject,
+                          topic: item.topic,
+                          color: color,
+                          icon: Icons.menu_book_outlined,
+                          isCompleted: item.status == 'Completed' || item.isCompleted,
+                          isCurrent: index == 0 && !item.isCompleted, // simple mock for current task
+                        );
+                      },
+                    ),
                   );
                 },
               ),

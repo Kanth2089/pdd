@@ -11,13 +11,15 @@ include "db.php";
 $username = $_SESSION['username'];
 $language = $_SESSION['language'] ?? 'English';
 
-// Get the user ID from the database using username
-$userId = 0;
-$uname = $conn->real_escape_string($username);
-$resUser = $conn->query("SELECT id FROM users WHERE username='$uname'");
-if ($resUser && $resUser->num_rows > 0) {
-    $rowU = $resUser->fetch_assoc();
-    $userId = $rowU['id'];
+// Get the user ID from the session directly, or fallback to database query
+$userId = $_SESSION['user_id'] ?? 0;
+if ($userId <= 0) {
+    $uname = $conn->real_escape_string($username);
+    $resUser = $conn->query("SELECT id FROM users WHERE username='$uname'");
+    if ($resUser && $resUser->num_rows > 0) {
+        $rowU = $resUser->fetch_assoc();
+        $userId = $rowU['id'];
+    }
 }
 ?>
 

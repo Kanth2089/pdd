@@ -110,7 +110,7 @@ class TimetableModel {
       startDate: map['startDate'] ?? '',
       endDate: map['endDate'] ?? '',
       days: List<TimetableDay>.from(
-        (map['days'] as List?)?.map((x) => TimetableDay.fromMap(x as Map<String, dynamic>)) ?? [],
+        (map['days'] as List?)?.map((x) => TimetableDay.fromMap(Map<String, dynamic>.from(x as Map))) ?? [],
       ),
     );
   }
