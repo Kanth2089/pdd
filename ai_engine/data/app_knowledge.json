@@ -1,0 +1,113 @@
+{
+  "app_name": "StudyTime AI",
+  "version": "2.0",
+  "description": "An intelligent offline AI-powered study timetable and productivity ecosystem for students.",
+
+  "screens": {
+    "dashboard": {
+      "route": "/dashboard",
+      "description": "Main home screen showing today's study plan, progress summary, and quick actions.",
+      "features": ["daily_summary", "quick_actions", "motivation_quote", "streak_counter"],
+      "navigation_keywords": ["home", "dashboard", "main screen", "home page"]
+    },
+    "timetable": {
+      "route": "/timetable",
+      "description": "Study timetable screen for creating, viewing, and managing study schedules.",
+      "features": ["create_timetable", "view_timetable", "edit_session", "delete_session", "weekly_view", "monthly_view"],
+      "navigation_keywords": ["timetable", "schedule", "study plan", "plan", "sessions"]
+    },
+    "exams": {
+      "route": "/exams",
+      "description": "Practice questions, MCQs, mock tests, and exam preparation section.",
+      "features": ["practice_questions", "mock_test", "mcq_quiz", "score_tracking", "accuracy_tracking", "exam_history"],
+      "navigation_keywords": ["exams", "mcqs", "practice", "questions", "quiz", "test"]
+    },
+    "books": {
+      "route": "/books",
+      "description": "Study materials, PDFs, and reference books organized by subject and exam.",
+      "features": ["view_books", "search_books", "filter_by_subject", "filter_by_exam", "open_pdf", "download"],
+      "navigation_keywords": ["books", "library", "pdfs", "study materials", "reading"]
+    },
+    "progress": {
+      "route": "/progress",
+      "description": "Study analytics including accuracy, hours studied, subject performance, and streaks.",
+      "features": ["accuracy_chart", "subject_progress", "study_hours", "streak", "weak_subject_analysis", "history"],
+      "navigation_keywords": ["progress", "analytics", "performance", "stats", "marks", "scores"]
+    },
+    "profile": {
+      "route": "/profile",
+      "description": "User profile with exam goals, subjects, preferences, and study settings.",
+      "features": ["edit_profile", "exam_settings", "subject_list", "daily_hours", "language_pref", "notification_settings"],
+      "navigation_keywords": ["profile", "account", "settings", "my info"]
+    },
+    "settings": {
+      "route": "/settings",
+      "description": "App settings including language, notifications, theme, and server configuration.",
+      "features": ["language_selection", "notification_toggle", "theme", "server_ip", "about"],
+      "navigation_keywords": ["settings", "app settings", "preferences", "configure"]
+    },
+    "timer": {
+      "route": "/timer",
+      "description": "Study timer with standard countdown and Pomodoro technique support.",
+      "features": ["start_timer", "stop_timer", "pause_timer", "pomodoro_mode", "focus_mode", "session_tracking"],
+      "navigation_keywords": ["timer", "focus", "pomodoro", "countdown", "study session"]
+    }
+  },
+
+  "features": {
+    "timetable_management": {
+      "create": "Create new study schedules (daily, weekly, monthly, subject-wise, exam-wise)",
+      "view": "View current and future timetables",
+      "edit": "Modify existing sessions (subject, time, duration)",
+      "delete": "Remove study sessions or entire schedules"
+    },
+    "practice_questions": {
+      "subjects": ["Mathematics", "Physics", "Chemistry", "Biology", "General Knowledge", "Reasoning", "Aptitude", "English", "History", "Geography", "Computer Science", "Current Affairs"],
+      "exam_categories": ["Police SI", "Groups", "Banking", "Railway", "UPSC", "SSC", "APPSC", "TSPSC", "JEE", "NEET", "School", "College"],
+      "difficulty_levels": ["Easy", "Medium", "Hard"],
+      "formats": ["MCQ (4 options)", "True/False"],
+      "features": ["score_tracking", "explanation", "accuracy_analysis"]
+    },
+    "study_timer": {
+      "modes": ["Standard Countdown", "Pomodoro (25+5)", "Custom Duration"],
+      "features": ["session_logging", "break_reminders", "focus_notifications"]
+    },
+    "ai_recommendations": {
+      "types": ["Daily study plan", "Weak subject focus", "Exam preparation", "Revision schedule", "Break suggestions"],
+      "based_on": ["User profile", "Study history", "Exam dates", "Performance data", "Available time"]
+    }
+  },
+
+  "exam_types": {
+    "competitive": ["UPSC", "SSC CGL", "SSC CHSL", "APPSC Groups", "TSPSC Groups", "Police SI", "Banking (IBPS/SBI)", "Railway (RRB)", "JEE Main", "JEE Advanced", "NEET"],
+    "academic": ["School (CBSE/State Board)", "College/University", "Semester Exams", "Internal Exams"]
+  },
+
+  "supported_languages": ["English", "Telugu", "Hindi", "Tamil"],
+  "mixed_language_support": ["Telugu-English (Tenglish)", "Hindi-English (Hinglish)", "Tamil-English (Tanglish)"],
+
+  "database": {
+    "type": "MySQL (XAMPP)",
+    "name": "pdd",
+    "host": "localhost",
+    "key_tables": {
+      "users": "User accounts (id, username, email, password)",
+      "timetables": "Study timetables (user_id, timetable_data JSON)",
+      "exam_attempts": "MCQ practice results (user_id, subject, score, total_questions)",
+      "study_sessions": "Study session logs (user_id, subject, duration_minutes, created_at)",
+      "question_bank": "Curated exam questions with options and explanations",
+      "generated_question_bank": "AI-generated questions",
+      "books": "Study materials metadata",
+      "chat_history": "Conversation history (user_id, session_id, role, content, intent)"
+    }
+  },
+
+  "ai_engine": {
+    "type": "Offline ML",
+    "technology": "scikit-learn (TF-IDF + Logistic Regression/SVM)",
+    "server": "FastAPI (Python)",
+    "port": 8001,
+    "no_external_api": true,
+    "intelligence_levels": 10
+  }
+}

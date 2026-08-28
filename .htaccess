@@ -3,3 +3,9 @@
     Header set Access-Control-Allow-Headers "*"
     Header set Access-Control-Allow-Methods "GET, POST, OPTIONS, PUT, DELETE"
 </IfModule>
+
+# Block direct browser access to sensitive configuration files
+<Files "config.php">
+    Order Allow,Deny
+    Deny from all
+</Files>

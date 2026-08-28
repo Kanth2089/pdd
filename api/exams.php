@@ -17,9 +17,9 @@ if ($method === 'GET') {
     
     if (!empty($category)) {
         $category = $conn->real_escape_string($category);
-        $sql = "SELECT * FROM exams WHERE category LIKE '%$category%'";
+        $sql = "SELECT * FROM exam_questions WHERE category LIKE '%$category%'";
     } else {
-        $sql = "SELECT * FROM exams";
+        $sql = "SELECT * FROM exam_questions";
     }
     
     $result = $conn->query($sql);
@@ -30,12 +30,14 @@ if ($method === 'GET') {
             $questions[] = [
                 "id" => $row['id'],
                 "category" => $row['category'],
+                "subject" => $row['subject'] ?? 'General',
                 "question" => $row['question'],
-                "option1" => $row['option1'],
-                "option2" => $row['option2'],
-                "option3" => $row['option3'],
-                "option4" => $row['option4'],
-                "answer" => $row['answer']
+                "option1" => $row['option_a'],
+                "option2" => $row['option_b'],
+                "option3" => $row['option_c'],
+                "option4" => $row['option_d'],
+                "answer" => $row['correct_answer'],
+                "explanation" => $row['explanation'] ?? ''
             ];
         }
     }

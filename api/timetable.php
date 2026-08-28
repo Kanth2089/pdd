@@ -65,12 +65,75 @@ if ($method === 'GET') {
     // We store the full JSON payload
     $timetableDataJson = json_encode($data);
 
+    // Backend validation for new entries
+    $stmt = $conn->prepare("SELECT timetable_data FROM timetables WHERE user_id = ?");
+    $stmt->bind_param("i", $userId);
+    $stmt->execute();
+    $res = $stmt->get_result();
+    $existingData = null;
+    if ($res && $res->num_rows > 0) {
+        $row = $res->fetch_assoc();
+        $existingData = json_decode($row['timetable_data'], true);
+    }
+    $stmt->close();
+
+    $existingDays = [];
+    if ($existingData && isset($existingData['days'])) {
+        foreach ($existingData['days'] as $ed) {
+            $key = ($ed['date'] ?? '') . '|' . ($ed['time'] ?? '') . '|' . ($ed['subject'] ?? '') . '|' . ($ed['topic'] ?? '');
+            $existingDays[$key] = true;
+        }
+    }
+
+    $currentDate = new DateTime();
+    $todayStr = $currentDate->format('Y-m-d');
+
+    if (isset($data['days'])) {
+        foreach ($data['days'] as $day) {
+            $key = ($day['date'] ?? '') . '|' . ($day['time'] ?? '') . '|' . ($day['subject'] ?? '') . '|' . ($day['topic'] ?? '');
+            if (!isset($existingDays[$key])) {
+                // This is a NEW or modified entry. Validate it.
+                $entryDateStr = $day['date'] ?? '';
+                if ($entryDateStr < $todayStr) {
+                    echo json_encode(["status" => "error", "message" => "Cannot schedule tasks in the past."]);
+                    exit();
+                }
+                
+                if ($entryDateStr === $todayStr && isset($day['time'])) {
+                    // Extract start time, e.g., "09:30 PM - 10:30 PM" -> "09:30 PM"
+                    $parts = explode(" - ", $day['time']);
+                    if (count($parts) > 0) {
+                        $startTimeStr = trim($parts[0]);
+                        $entryTime = DateTime::createFromFormat('Y-m-d h:i A', $entryDateStr . " " . $startTimeStr);
+                        if ($entryTime !== false) {
+                            if ($entryTime <= $currentDate) {
+                                echo json_encode(["status" => "error", "message" => "Selected time slot has already passed."]);
+                                exit();
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
     $stmt = $conn->prepare("INSERT INTO timetables (user_id, timetable_data) VALUES (?, ?) ON DUPLICATE KEY UPDATE timetable_data = ?, updated_at = CURRENT_TIMESTAMP");
     $stmt->bind_param("iss", $userId, $timetableDataJson, $timetableDataJson);
 
     if ($stmt->execute()) {
+        // Log timetable activity
+        $action = ($res && $res->num_rows > 0) ? 'updated' : 'created';
+        $dayCount = isset($data['days']) ? count($data['days']) : 0;
+        $meta = json_encode(['days_count' => $dayCount]);
+        $logStmt = $conn->prepare(
+            "INSERT INTO user_activity_logs (user_id, activity_type, activity_action, reference_name, metadata) VALUES (?, 'timetable', ?, 'Timetable', ?)"
+        );
+        $logStmt->bind_param("iss", $userId, $action, $meta);
+        $logStmt->execute();
+        $logStmt->close();
+
         echo json_encode([
-            "status" => "success",
+            "status"  => "success",
             "message" => "Timetable saved successfully"
         ]);
     } else {

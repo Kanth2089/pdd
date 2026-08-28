@@ -35,16 +35,7 @@
         <h1 class="page-title">Welcome Back</h1>
         <p class="subtitle">Login to continue your learning</p>
 
-        <!-- Role selection (Student vs Admin) -->
-        <div class="role-selector">
-            <div id="student-tab" class="role-tab active" onclick="selectRole('student')">Student</div>
-            <div id="admin-tab" class="role-tab" onclick="selectRole('admin')">Admin</div>
-        </div>
-
         <form id="login-form" action="login.php" method="POST">
-            <!-- Hidden input to pass selected role to backend if needed -->
-            <input type="hidden" name="role" id="selected-role" value="student">
-            
             <input 
                 type="email" 
                 name="email" 
@@ -57,7 +48,7 @@
                 placeholder="Enter Password" 
                 required>
             
-            <button type="submit" id="login-btn">Login as Student</button>
+            <button type="submit" id="login-btn">Login</button>
         </form>
 
         <div style="margin: 20px 0; color: rgba(255,255,255,0.3); display: flex; align-items: center; justify-content: center; font-size: 13px;">
@@ -66,13 +57,11 @@
             <div style="flex: 1; height: 1px; background: rgba(255,255,255,0.08); margin-left: 12px;"></div>
         </div>
 
-        <!-- Google's official Sign-In button container -->
-        <div id="google-signin-btn" style="width: 100%; display: flex; justify-content: center; margin-top: 10px;"></div>
-        
-        <!-- Fallback/Mock selector for development -->
-        <div style="margin-top: 14px; font-size: 13px; color: rgba(255,255,255,0.4);">
-            Trouble with Google Sign-In? <a href="#" onclick="openGoogleChooser(); return false;" style="color: #818cf8; text-decoration: none; font-weight: 600;">Use Mock Chooser</a>
-        </div>
+        <!-- Custom styled Google Sign-In button that opens the chooser directly -->
+        <button type="button" onclick="openGoogleChooser()" style="width: 100%; display: flex; align-items: center; justify-content: center; gap: 12px; padding: 12px; background: white; border: 1px solid #dadce0; border-radius: 26px; color: #3c4043; font-weight: 600; font-size: 14px; cursor: pointer; transition: all 0.2s; margin-top: 10px; outline: none; box-shadow: 0 2px 4px rgba(0,0,0,0.1);">
+            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/24px-Google_%22G%22_logo.svg.png" width="18" height="18">
+            Continue with Google
+        </button>
 
         <div class="link-container">
             Don't have an account? <a href="register.html">Register here</a>
@@ -83,56 +72,79 @@
     <div id="google-modal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); backdrop-filter: blur(8px); z-index: 1000; justify-content: center; align-items: center; padding: 20px;">
         <div style="width: 100%; max-width: 400px; text-align: left; background: #1e293b; padding: 36px 28px; border-radius: 24px; border: 1px solid rgba(255,255,255,0.08); position: relative;">
             <span onclick="closeGoogleChooser()" style="position: absolute; top: 20px; right: 20px; font-size: 24px; color: rgba(255,255,255,0.4); cursor: pointer;">&times;</span>
-            <div style="text-align: center; margin-bottom: 24px;">
-                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/24px-Google_%22G%22_logo.svg.png" width="28" height="28" style="margin-bottom: 12px;">
-                <h2 style="font-size: 20px; font-weight: 700; color: #fff;">Choose an account</h2>
-                <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px;">to continue to StudyApp</p>
-            </div>
             
-            <div id="google-accounts-list">
-                <!-- Srikanth -->
-                <div class="google-acc-item" onclick="loginWithGoogleEmail('siriyalasrikanth20@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #4f46e5; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">S</div>
-                    <div>
-                        <div style="font-weight: 700; color: white; font-size: 14px;">Srikanth Siriyala</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.4);">siriyalasrikanth20@gmail.com</div>
+            <!-- Step 1: Chooser -->
+            <div id="google-chooser-step">
+                <div style="text-align: center; margin-bottom: 24px;">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/24px-Google_%22G%22_logo.svg.png" width="28" height="28" style="margin-bottom: 12px;">
+                    <h2 style="font-size: 20px; font-weight: 700; color: #fff;">Choose an account</h2>
+                    <p style="font-size: 13px; color: rgba(255,255,255,0.4); margin-top: 4px;">to continue to StudyApp</p>
+                </div>
+                
+                <div id="google-accounts-list">
+                    <!-- Srikanth -->
+                    <div class="google-acc-item" onclick="promptGooglePassword('siriyalasrikanth20@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #4f46e5; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">S</div>
+                        <div>
+                            <div style="font-weight: 700; color: white; font-size: 14px;">Srikanth Siriyala</div>
+                            <div style="font-size: 12px; color: rgba(255,255,255,0.4);">siriyalasrikanth20@gmail.com</div>
+                        </div>
+                    </div>
+                    <!-- Saveetha -->
+                    <div class="google-acc-item" onclick="promptGooglePassword('saveetha@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #0ea5e9; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">S</div>
+                        <div>
+                            <div style="font-weight: 700; color: white; font-size: 14px;">Saving Account</div>
+                            <div style="font-size: 12px; color: rgba(255,255,255,0.4);">saveetha@gmail.com</div>
+                        </div>
+                    </div>
+                    <!-- Test -->
+                    <div class="google-acc-item" onclick="promptGooglePassword('test@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
+                        <div style="width: 40px; height: 40px; border-radius: 50%; background: #10b981; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">T</div>
+                        <div>
+                            <div style="font-weight: 700; color: white; font-size: 14px;">Test Account</div>
+                            <div style="font-size: 12px; color: rgba(255,255,255,0.4);">test@gmail.com</div>
+                        </div>
                     </div>
                 </div>
-                <!-- Saveetha -->
-                <div class="google-acc-item" onclick="loginWithGoogleEmail('saveetha@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #0ea5e9; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">S</div>
+
+                <!-- Add another account row -->
+                <div class="google-acc-item" onclick="showAddAnotherEmail()" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; cursor: pointer; transition: all 0.2s; margin-bottom: 12px;">
+                    <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 20px;">+</div>
                     <div>
-                        <div style="font-weight: 700; color: white; font-size: 14px;">Saving Account</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.4);">saveetha@gmail.com</div>
+                        <div style="font-weight: 700; color: white; font-size: 14px;">Use another account</div>
                     </div>
                 </div>
-                <!-- Test -->
-                <div class="google-acc-item" onclick="loginWithGoogleEmail('test@gmail.com')" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.04); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; margin-bottom: 12px; cursor: pointer; transition: all 0.2s;">
-                    <div style="width: 40px; height: 40px; border-radius: 50%; background: #10b981; display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 18px;">T</div>
-                    <div>
-                        <div style="font-weight: 700; color: white; font-size: 14px;">Test Account</div>
-                        <div style="font-size: 12px; color: rgba(255,255,255,0.4);">test@gmail.com</div>
-                    </div>
+
+                <!-- Add Email Input Block (Hidden by default) -->
+                <div id="add-email-block" style="display: none; margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px;">
+                    <input type="email" id="custom-google-email" placeholder="Enter Gmail address" style="width: 100%; padding: 12px 16px; border-radius: 10px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: white; outline: none; font-size: 14px; margin-bottom: 12px;">
+                    <button type="button" onclick="submitCustomGoogleEmail()" style="width: 100%; padding: 12px; background: #4f46e5; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer;">Continue</button>
                 </div>
             </div>
 
-            <!-- Add another account row -->
-            <div class="google-acc-item" onclick="showAddAnotherEmail()" style="display: flex; align-items: center; gap: 14px; padding: 14px; background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.04); border-radius: 14px; cursor: pointer; transition: all 0.2s; margin-bottom: 12px;">
-                <div style="width: 40px; height: 40px; border-radius: 50%; background: rgba(255,255,255,0.08); display: flex; justify-content: center; align-items: center; font-weight: bold; color: white; font-size: 20px;">+</div>
-                <div>
-                    <div style="font-weight: 700; color: white; font-size: 14px;">Use another account</div>
+            <!-- Step 2: Password Prompt -->
+            <div id="google-password-step" style="display: none; text-align: center;">
+                <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/Google_%22G%22_logo.svg/24px-Google_%22G%22_logo.svg.png" width="28" height="28" style="margin-bottom: 12px;">
+                <h2 style="font-size: 20px; font-weight: 700; color: #fff; margin-bottom: 4px;">Welcome</h2>
+                <div id="google-selected-email-display" style="font-size: 13px; color: rgba(255,255,255,0.6); margin-bottom: 24px; border: 1px solid rgba(255,255,255,0.08); padding: 8px 12px; border-radius: 20px; display: inline-flex; align-items: center; gap: 8px; justify-content: center; width: auto;"></div>
+                
+                <div style="text-align: left; margin-bottom: 20px;">
+                    <label for="google-password-input" style="font-size: 12px; color: rgba(255,255,255,0.4); display: block; margin-bottom: 8px;">Enter your password</label>
+                    <input type="password" id="google-password-input" placeholder="Password" style="width: 100%; padding: 12px 16px; border-radius: 10px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: white; outline: none; font-size: 14px;">
                 </div>
-            </div>
 
-            <!-- Add Email Input Block (Hidden by default) -->
-            <div id="add-email-block" style="display: none; margin-top: 16px; border-top: 1px solid rgba(255,255,255,0.08); padding-top: 16px;">
-                <input type="email" id="custom-google-email" placeholder="Enter Gmail address" style="width: 100%; padding: 12px 16px; border-radius: 10px; background: #0f172a; border: 1px solid rgba(255,255,255,0.08); color: white; outline: none; font-size: 14px; margin-bottom: 12px;">
-                <button type="button" onclick="submitCustomGoogleEmail()" style="width: 100%; padding: 12px; background: #4f46e5; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer;">Sign In</button>
+                <div style="display: flex; gap: 12px;">
+                    <button type="button" onclick="backToChooser()" style="flex: 1; padding: 12px; background: transparent; border: 1px solid rgba(255,255,255,0.1); border-radius: 10px; color: white; font-weight: bold; cursor: pointer;">Back</button>
+                    <button type="button" onclick="submitGoogleLoginWithPassword()" style="flex: 1; padding: 12px; background: #4f46e5; border: none; border-radius: 10px; color: white; font-weight: bold; cursor: pointer;">Sign In</button>
+                </div>
             </div>
         </div>
     </div>
 
     <script>
+        let selectedGoogleEmail = '';
+
         window.addEventListener('load', () => {
             // Initializing Google Identity Services
             google.accounts.id.initialize({
@@ -154,37 +166,17 @@
                 }).join(''));
                 const payload = JSON.parse(jsonPayload);
                 if (payload && payload.email) {
-                    loginWithGoogleEmail(payload.email);
+                    promptGooglePassword(payload.email);
                 }
             } catch (err) {
                 console.error("Error decoding Google credential:", err);
             }
         }
 
-        function selectRole(role) {
-            const studentTab = document.getElementById('student-tab');
-            const adminTab = document.getElementById('admin-tab');
-            const loginBtn = document.getElementById('login-btn');
-            const roleInput = document.getElementById('selected-role');
-            const form = document.getElementById('login-form');
-
-            if (role === 'student') {
-                studentTab.classList.add('active');
-                adminTab.classList.remove('active');
-                loginBtn.textContent = 'Login as Student';
-                roleInput.value = 'student';
-                form.action = 'login.php';
-            } else {
-                adminTab.classList.add('active');
-                studentTab.classList.remove('active');
-                loginBtn.textContent = 'Login as Admin';
-                roleInput.value = 'admin';
-                form.action = 'login.php';
-            }
-        }
-
         function openGoogleChooser() {
             document.getElementById('google-modal').style.display = 'flex';
+            document.getElementById('google-chooser-step').style.display = 'block';
+            document.getElementById('google-password-step').style.display = 'none';
         }
         function closeGoogleChooser() {
             document.getElementById('google-modal').style.display = 'none';
@@ -193,7 +185,26 @@
         function showAddAnotherEmail() {
             document.getElementById('add-email-block').style.display = 'block';
         }
-        function loginWithGoogleEmail(email) {
+        function promptGooglePassword(email) {
+            selectedGoogleEmail = email;
+            document.getElementById('google-modal').style.display = 'flex';
+            document.getElementById('google-chooser-step').style.display = 'none';
+            document.getElementById('google-password-step').style.display = 'block';
+            document.getElementById('google-selected-email-display').textContent = email;
+            document.getElementById('google-password-input').value = '';
+            document.getElementById('google-password-input').focus();
+        }
+        function backToChooser() {
+            document.getElementById('google-chooser-step').style.display = 'block';
+            document.getElementById('google-password-step').style.display = 'none';
+        }
+        function submitGoogleLoginWithPassword() {
+            const password = document.getElementById('google-password-input').value;
+            if (password.trim() === '') {
+                alert('Please enter your password');
+                return;
+            }
+            
             const form = document.createElement('form');
             form.method = 'POST';
             form.action = 'login.php';
@@ -201,20 +212,20 @@
             const emailInput = document.createElement('input');
             emailInput.type = 'hidden';
             emailInput.name = 'email';
-            emailInput.value = email;
+            emailInput.value = selectedGoogleEmail;
             form.appendChild(emailInput);
+
+            const passwordInput = document.createElement('input');
+            passwordInput.type = 'hidden';
+            passwordInput.name = 'password';
+            passwordInput.value = password;
+            form.appendChild(passwordInput);
             
             const googleInput = document.createElement('input');
             googleInput.type = 'hidden';
             googleInput.name = 'google_login';
             googleInput.value = 'true';
             form.appendChild(googleInput);
-
-            const roleInput = document.createElement('input');
-            roleInput.type = 'hidden';
-            roleInput.name = 'role';
-            roleInput.value = document.getElementById('selected-role').value;
-            form.appendChild(roleInput);
 
             document.body.appendChild(form);
             form.submit();
@@ -225,7 +236,7 @@
                 alert('Please enter a valid email address');
                 return;
             }
-            loginWithGoogleEmail(email);
+            promptGooglePassword(email);
         }
     </script>
 </body>

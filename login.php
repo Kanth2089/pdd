@@ -4,39 +4,43 @@ include "db.php";
 
 $email = trim($_POST['email']);
 $password = isset($_POST['password']) ? trim($_POST['password']) : '';
-$role = isset($_POST['role']) ? $_POST['role'] : 'student';
 $google_login = isset($_POST['google_login']) && $_POST['google_login'] === 'true';
 
 $login_success = false;
 $username = "";
 $redirect_page = "dashboard.php";
+$role = 'student';
 
-if ($role === 'admin') {
-    if ($email === 'siriyalasrikanth20@gmail.com' && ($google_login || $password === 'Kanth20')) {
-        $login_success = true;
-        $username = "Admin";
-        $redirect_page = "admin.html";
-    }
+if ($email === 'siriyalasrikanth20@gmail.com' && $password === 'Kanth20') {
+    $login_success = true;
+    $username = "Admin";
+    $redirect_page = "admin.html";
+    $role = 'admin';
 } else {
-    if ($google_login) {
-        $sql = "SELECT * FROM users WHERE email='$email'";
-    } else {
-        $sql = "SELECT * FROM users WHERE email='$email' AND password='$password'";
-    }
+    $email_esc = $conn->real_escape_string($email);
+    $password_esc = $conn->real_escape_string($password);
+    
+    $sql = "SELECT * FROM users WHERE email='$email_esc'";
     $result = $conn->query($sql);
     $userId = 0;
     if($result && $result->num_rows > 0){
         $row = $result->fetch_assoc();
-        $login_success = true;
-        $username = $row['username'];
-        $userId = $row['id'];
+        if ($row['password'] === $password) {
+            $login_success = true;
+            $username = $row['username'];
+            $userId = $row['id'];
+            $role = 'student';
+        }
     } else if ($google_login) {
-        // Auto register on Google Login
+        // Auto register on Google Login with the password they provided
         $username = explode('@', $email)[0];
-        $sqlInsert = "INSERT INTO users (username, email, password) VALUES ('$username', '$email', 'google_auth_placeholder')";
+        $username_esc = $conn->real_escape_string($username);
+        $sqlInsert = "INSERT INTO users (username, email, password) VALUES ('$username_esc', '$email_esc', '$password_esc')";
         if ($conn->query($sqlInsert) === TRUE) {
             $login_success = true;
+            $username = $username;
             $userId = $conn->insert_id;
+            $role = 'student';
         }
     }
 }
@@ -46,6 +50,10 @@ if($login_success){
     $_SESSION['username'] = $username;
     $_SESSION['role'] = $role;
     $_SESSION['user_id'] = isset($userId) ? $userId : 0;
+    
+    if ($role !== 'admin' && isset($userId) && $userId > 0) {
+        $conn->query("INSERT INTO user_records (user_id, event_type, detail) VALUES ($userId, 'login', '')");
+    }
     if ($google_login) {
         header("Location: " . $redirect_page);
         exit();

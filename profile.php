@@ -20,10 +20,6 @@ $_SESSION['language']="English";
 
 $username = $_SESSION['username'];
 $displayName = $username;
-if (strpos($displayName, '@') !== false) {
-    $parts = explode('@', $displayName);
-    $displayName = $parts[0];
-}
 
 $language = $_SESSION['language'];
 

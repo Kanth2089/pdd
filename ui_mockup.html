@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyTime — professional redesign</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#06070D;
+    --bg-1:#0B0D18;
+    --bg-2:#10121F;
+    --surface:rgba(255,255,255,0.045);
+    --surface-2:rgba(255,255,255,0.065);
+    --surface-hover:rgba(255,255,255,0.09);
+    --border:rgba(255,255,255,0.09);
+    --border-strong:rgba(255,255,255,0.17);
+    --text-primary:#F3F4FA;
+    --text-secondary:#9DA3C0;
+    --text-muted:#666D8C;
+    --indigo:#6D6AF0;
+    --violet:#B15DE0;
+    --grad-primary:linear-gradient(135deg,#6D6AF0,#B15DE0);
+    --blue-bg:rgba(59,130,246,0.15); --blue:#5FA3F7;
+    --amber-bg:rgba(245,158,11,0.15); --amber:#F5A524;
+    --green-bg:rgba(16,185,129,0.15); --green:#38D39A;
+    --purple-bg:rgba(168,85,247,0.15); --purple:#C084FC;
+    --danger:#F5716A; --danger-bg:rgba(245,113,106,0.14);
+    --success:#38D39A; --success-bg:rgba(56,211,154,0.14);
+    --radius:16px;
+    --font-head:'Poppins', sans-serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'JetBrains Mono', monospace;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0; padding:0;}
+  body{
+    background:var(--void); color:var(--text-primary); font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased; padding:28px 20px 60px;
+  }
+  h1,h2,h3{font-family:var(--font-head); margin:0; font-weight:600; color:var(--text-primary);}
+  p{margin:0;}
+
+  /* ---------------- Screen switcher ---------------- */
+  .switcher{
+    max-width:1180px; margin:0 auto 18px; display:flex; flex-wrap:wrap; gap:8px;
+  }
+  .switcher button{
+    font-family:var(--font-body); font-size:12.5px; font-weight:500; color:var(--text-secondary);
+    background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:7px 14px;
+    cursor:pointer; transition:all .15s;
+  }
+  .switcher button:hover{background:var(--surface-hover); color:var(--text-primary);}
+  .switcher button.active{background:var(--grad-primary); color:#fff; border-color:transparent;}
+
+  /* ---------------- Browser chrome ---------------- */
+  .browser{
+    max-width:1180px; margin:0 auto; border-radius:14px; overflow:hidden;
+    border:1px solid var(--border-strong); box-shadow:0 30px 80px rgba(0,0,0,0.55);
+    background:var(--bg-1);
+  }
+  .chrome-bar{
+    display:flex; align-items:center; gap:14px; padding:10px 16px; background:#15172A;
+    border-bottom:1px solid var(--border);
+  }
+  .chrome-dots{display:flex; gap:6px;}
+  .chrome-dots span{width:10px; height:10px; border-radius:50%; background:#2C2F45;}
+  .chrome-tab{
+    display:flex; align-items:center; gap:7px; background:#1B1E33; border-radius:8px 8px 0 0;
+    padding:6px 14px; font-size:12px; color:var(--text-secondary); margin-left:6px;
+  }
+  .chrome-url{
+    flex:1; background:#1B1E33; border-radius:7px; padding:6px 14px; font-size:12px; color:var(--text-muted);
+    font-family:var(--font-mono); display:flex; align-items:center; gap:8px;
+  }
+  .chrome-url .lock{width:12px; height:12px; opacity:.6;}
+
+  /* ---------------- Viewport / content pane ---------------- */
+  .viewport{
+    min-height:760px; position:relative; overflow:hidden;
+    background:
+      radial-gradient(900px 500px at 100% -10%, rgba(139,92,246,0.16), transparent 55%),
+      radial-gradient(800px 500px at -10% 110%, rgba(59,130,246,0.12), transparent 55%),
+      var(--bg-1);
+  }
+  .screen{display:none;}
+  .screen.active{display:block;}
+
+  /* ---------------- App top bar (in-app screens) ---------------- */
+  .app-top{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 32px;
+    border-bottom:1px solid var(--border);
+  }
+  .app-top .left{display:flex; align-items:center; gap:14px;}
+  .back-btn{
+    width:34px; height:34px; border-radius:9px; background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--text-secondary); cursor:pointer;
+  }
+  .app-top h2{font-size:17px;}
+  .welcome-avatar{
+    width:44px; height:44px; border-radius:50%; background:var(--grad-primary);
+    display:flex; align-items:center; justify-content:center; font-family:var(--font-head); font-weight:600;
+    font-size:15px; box-shadow:0 0 0 2px var(--bg-1), 0 0 0 3.5px var(--indigo);
+  }
+  .welcome-text .label{font-size:12px; color:var(--text-muted);}
+  .welcome-text .email{font-size:14px; font-weight:600; font-family:var(--font-head); margin-top:2px;}
+
+  /* ---------------- Generic content padding ---------------- */
+  .content{padding:32px; padding-bottom:100px;}
+  .content-narrow{max-width:640px; margin:0 auto;}
+
+  /* ---------------- Auth screens ---------------- */
+  .auth-stage{
+    min-height:760px; display:flex; align-items:center; justify-content:center; position:relative;
+  }
+  .auth-card{
+    width:400px; background:var(--surface); border:1px solid var(--border); border-radius:22px;
+    padding:34px 32px 30px; backdrop-filter:blur(20px); box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .auth-back{position:absolute; top:26px; left:26px; color:var(--text-secondary); cursor:pointer;}
+  .auth-icon{
+    width:60px; height:60px; border-radius:18px; background:var(--grad-primary); margin:0 auto 18px;
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(109,106,240,0.35);
+  }
+  .auth-title{font-size:23px; text-align:center; display:flex; align-items:center; justify-content:center; gap:8px;}
+  .auth-sub{text-align:center; color:var(--text-secondary); font-size:13.5px; margin-top:6px; margin-bottom:26px;}
+  .field{margin-bottom:14px; position:relative;}
+  .field .icon{
+    position:absolute; left:14px; top:50%; transform:translateY(-50%); width:17px; height:17px;
+    color:var(--text-muted); pointer-events:none;
+  }
+  .field .eye{
+    position:absolute; right:14px; top:50%; transform:translateY(-50%); width:17px; height:17px;
+    color:var(--text-muted); cursor:pointer;
+  }
+  input{
+    width:100%; font-family:var(--font-body); font-size:13.5px; padding:12px 14px 12px 40px;
+    border:1px solid var(--border); border-radius:11px; background:rgba(255,255,255,0.03); color:var(--text-primary);
+    transition:border-color .15s, background .15s;
+  }
+  input::placeholder{color:var(--text-muted);}
+  input:focus{outline:none; border-color:var(--indigo); background:rgba(109,106,240,0.06);}
+  .btn{
+    width:100%; border:none; border-radius:11px; padding:13px; font-family:var(--font-head); font-weight:600;
+    font-size:14px; cursor:pointer; transition:transform .15s, box-shadow .15s;
+  }
+  .btn-primary{background:var(--grad-primary); color:#fff; box-shadow:0 10px 26px rgba(109,106,240,0.3);}
+  .btn-primary:hover{transform:translateY(-1px); box-shadow:0 14px 32px rgba(109,106,240,0.4);}
+  .auth-forgot{text-align:right; margin:-4px 0 18px;}
+  .auth-forgot a, .auth-switch a{color:#9C99FF; font-size:12.5px; font-weight:600; text-decoration:none; cursor:pointer;}
+  .auth-switch{text-align:center; margin-top:20px; font-size:12.5px; color:var(--text-secondary);}
+
+  /* ---------------- Dashboard ---------------- */
+  .date-pill{
+    display:inline-flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border);
+    border-radius:999px; padding:8px 18px; font-family:var(--font-mono); font-size:13px; color:var(--text-secondary);
+  }
+  .dash-head{text-align:center; padding:8px 0 30px;}
+  .dash-head h1{font-size:28px; margin-bottom:14px;}
+  .tile-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:18px;}
+  .tile{
+    background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:26px 20px;
+    text-align:center; transition:border-color .15s, transform .15s;
+  }
+  .tile:hover{border-color:var(--border-strong); transform:translateY(-2px);}
+  .tile-icon{
+    width:56px; height:56px; border-radius:16px; margin:0 auto 16px; display:flex; align-items:center; justify-content:center;
+  }
+  .tile h3{font-size:15px; margin-bottom:16px;}
+  .tile .btn-mini{
+    display:inline-block; width:100%; background:var(--grad-primary); color:#fff; border:none; border-radius:9px;
+    padding:9px; font-family:var(--font-head); font-weight:600; font-size:12.5px; cursor:pointer;
+  }
+
+  /* ---------------- Bottom nav ---------------- */
+  .bottom-nav{
+    position:absolute; bottom:0; left:0; right:0; display:flex; justify-content:space-around;
+    background:rgba(11,13,24,0.9); backdrop-filter:blur(14px); border-top:1px solid var(--border); padding:12px 0 14px;
+  }
+  .bottom-nav .item{
+    display:flex; flex-direction:column; align-items:center; gap:4px; font-size:11px; color:var(--text-muted);
+  }
+  .bottom-nav .item.active{color:#9C99FF;}
+  .fab{
+    position:absolute; bottom:88px; right:28px; width:52px; height:52px; border-radius:50%; background:var(--grad-primary);
+    display:flex; align-items:center; justify-content:center; box-shadow:0 10px 30px rgba(109,106,240,0.4); cursor:pointer;
+  }
+
+  /* ---------------- Timetable calendar ---------------- */
+  .cal-strip{display:flex; gap:8px; overflow-x:auto; padding-bottom:6px; margin-bottom:8px;}
+  .cal-day{
+    flex-shrink:0; width:52px; text-align:center; padding:10px 0; border-radius:12px; cursor:pointer;
+    border:1px solid transparent;
+  }
+  .cal-day .dow{font-size:11px; color:var(--text-muted); margin-bottom:6px;}
+  .cal-day .num{font-family:var(--font-head); font-weight:600; font-size:15px;}
+  .cal-day.active{background:var(--grad-primary); color:#fff;}
+  .cal-day:not(.active):hover{background:var(--surface);}
+  .empty-state{
+    text-align:center; padding:90px 20px; color:var(--text-muted);
+  }
+  .empty-state .icon-wrap{
+    width:64px; height:64px; border-radius:16px; background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; margin:0 auto 18px;
+  }
+  .empty-state p{font-size:14px; margin-bottom:14px;}
+  .empty-state a{color:#9C99FF; font-weight:600; font-size:13.5px; text-decoration:none; display:inline-flex; align-items:center; gap:6px;}
+
+  /* ---------------- Search / filters ---------------- */
+  .search-bar{
+    display:flex; align-items:center; gap:10px; background:var(--surface); border:1px solid var(--border);
+    border-radius:12px; padding:12px 16px; margin-bottom:16px;
+  }
+  .search-bar input{border:none; background:transparent; padding:0; font-size:13.5px;}
+  .filter-row{display:flex; align-items:center; gap:12px; margin-bottom:14px; font-size:13px;}
+  .select-pill{
+    background:var(--surface); border:1px solid var(--border); border-radius:9px; padding:8px 14px;
+    color:var(--text-primary); font-size:13px; flex:1;
+  }
+  .chip-row{display:flex; gap:8px; margin-bottom:20px;}
+  .chip{
+    padding:7px 16px; border-radius:999px; font-size:12.5px; font-weight:500; border:1px solid var(--border);
+    background:var(--surface); color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; gap:6px;
+  }
+  .chip.active{background:var(--grad-primary); color:#fff; border-color:transparent;}
+
+  /* ---------------- Book / list cards ---------------- */
+  .book-list{display:flex; flex-direction:column; gap:14px;}
+  .book-card{
+    display:flex; gap:16px; background:var(--surface); border:1px solid var(--border); border-radius:16px;
+    padding:16px; transition:border-color .15s, transform .15s;
+  }
+  .book-card:hover{border-color:var(--border-strong); transform:translateY(-1px);}
+  .book-cover{
+    width:52px; height:68px; flex-shrink:0; border-radius:8px; background:linear-gradient(155deg,#232746,#171929);
+    border:1px solid var(--border); display:flex; align-items:center; justify-content:center; color:var(--text-muted);
+  }
+  .book-info{flex:1;}
+  .book-info .title{font-family:var(--font-head); font-weight:600; font-size:14.5px; margin-bottom:4px;}
+  .book-info .by{font-size:12px; color:var(--text-muted); margin-bottom:8px;}
+  .tag{
+    display:inline-block; font-size:11px; padding:3px 10px; border-radius:999px; background:var(--purple-bg);
+    color:var(--purple); font-weight:500; margin-bottom:8px;
+  }
+  .book-info .desc{font-size:12.5px; color:var(--text-secondary); margin-bottom:12px;}
+  .btn-open{
+    display:inline-flex; align-items:center; gap:6px; background:var(--grad-primary); color:#fff; border:none;
+    border-radius:9px; padding:8px 16px; font-family:var(--font-head); font-weight:600; font-size:12.5px; cursor:pointer;
+  }
+
+  /* ---------------- Category rows (exams) ---------------- */
+  .cat-list{display:flex; flex-direction:column; gap:12px;}
+  .cat-row{
+    display:flex; align-items:center; gap:16px; background:var(--surface); border:1px solid var(--border);
+    border-radius:16px; padding:16px 18px; cursor:pointer; transition:border-color .15s, transform .15s;
+  }
+  .cat-row:hover{border-color:var(--border-strong); transform:translateY(-1px);}
+  .icon-tile{width:46px; height:46px; border-radius:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0;}
+  .cat-row .info{flex:1;}
+  .cat-row .info .t1{font-family:var(--font-head); font-weight:600; font-size:14.5px;}
+  .cat-row .info .t2{font-size:12px; color:var(--text-muted); margin-top:2px;}
+  .chev{color:var(--text-muted);}
+
+  /* ---------------- Quiz start modal ---------------- */
+  .modal-stage{min-height:760px; display:flex; align-items:flex-start; justify-content:center; padding-top:120px;}
+  .quiz-modal{
+    width:460px; background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:28px;
+    backdrop-filter:blur(20px); box-shadow:0 20px 60px rgba(0,0,0,0.4);
+  }
+  .quiz-modal h3{text-align:center; font-size:17px; margin-bottom:22px;}
+  .quiz-option{
+    display:flex; align-items:center; gap:14px; padding:14px 6px; cursor:pointer;
+  }
+  .quiz-option + .quiz-option{border-top:1px solid var(--border);}
+  .quiz-option .qi{
+    width:38px; height:38px; border-radius:10px; background:var(--purple-bg); color:var(--purple);
+    display:flex; align-items:center; justify-content:center; flex-shrink:0;
+  }
+  .quiz-option .t1{font-family:var(--font-head); font-weight:600; font-size:14px;}
+  .quiz-option .t2{font-size:12px; color:var(--text-muted); margin-top:2px;}
+
+  /* ---------------- Quiz question ---------------- */
+  .quiz-top{display:flex; align-items:center; justify-content:space-between; padding:18px 32px; border-bottom:1px solid var(--border);}
+  .timer{font-family:var(--font-mono); font-weight:500; color:#9C99FF; font-size:15px; background:var(--purple-bg); padding:6px 14px; border-radius:9px;}
+  .progress-wrap{padding:24px 32px 0;}
+  .q-count{font-size:12.5px; color:var(--text-muted); margin-bottom:10px;}
+  .progress-bar{height:6px; background:var(--surface); border-radius:99px; overflow:hidden;}
+  .progress-bar .fill{height:100%; background:var(--grad-primary); width:1%;}
+  .q-text{font-family:var(--font-head); font-size:19px; font-weight:600; margin:26px 32px 20px; line-height:1.4;}
+  .options{display:flex; flex-direction:column; gap:12px; padding:0 32px;}
+  .option{
+    display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--border);
+    border-radius:13px; padding:15px 18px; cursor:pointer; transition:border-color .15s, background .15s;
+  }
+  .option:hover{border-color:var(--indigo); background:rgba(109,106,240,0.06);}
+  .option .radio{width:18px; height:18px; border-radius:50%; border:2px solid var(--border-strong); flex-shrink:0;}
+  .option .label{font-size:14px;}
+  .next-wrap{padding:34px 32px 0;}
+
+  /* ---------------- Chatbot ---------------- */
+  .chat-top{display:flex; align-items:center; gap:14px; padding:18px 32px; border-bottom:1px solid var(--border);}
+  .chat-avatar{
+    width:42px; height:42px; border-radius:12px; background:var(--grad-primary); display:flex; align-items:center;
+    justify-content:center; box-shadow:0 8px 20px rgba(109,106,240,0.3);
+  }
+  .chat-name{font-family:var(--font-head); font-weight:600; font-size:15px;}
+  .chat-status{font-size:12px; color:var(--success); display:flex; align-items:center; gap:5px; margin-top:2px;}
+  .chat-status .dot{width:6px; height:6px; border-radius:50%; background:var(--success);}
+  .chat-body{padding:24px 32px; min-height:420px;}
+  .bubble{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px 16px 16px 4px; padding:18px 20px;
+    max-width:480px; font-size:13.5px; line-height:1.75; color:var(--text-primary);
+  }
+  .bubble ul{margin:10px 0; padding-left:0; list-style:none;}
+  .bubble li{display:flex; gap:10px; margin-bottom:5px; color:var(--text-secondary);}
+  .bubble li .bullet-icon{width:16px; color:#9C99FF; flex-shrink:0;}
+  .bubble-time{font-size:11px; color:var(--text-muted); margin-top:8px; margin-left:4px;}
+  .quick-chips{display:flex; flex-wrap:wrap; gap:8px; padding:0 32px 18px;}
+  .quick-chip{
+    background:var(--surface); border:1px solid var(--border); border-radius:999px; padding:8px 15px;
+    font-size:12.5px; color:var(--text-secondary); cursor:pointer; display:flex; align-items:center; gap:6px;
+  }
+  .quick-chip:hover{border-color:var(--indigo); color:var(--text-primary);}
+  .chat-input-row{display:flex; gap:10px; padding:0 32px 28px;}
+  .chat-input-row input{border-radius:14px; padding:14px 18px;}
+  .send-btn{
+    width:48px; height:48px; flex-shrink:0; border-radius:14px; background:var(--grad-primary); border:none;
+    display:flex; align-items:center; justify-content:center; cursor:pointer; box-shadow:0 8px 20px rgba(109,106,240,0.3);
+  }
+
+  /* ---------------- Profile ---------------- */
+  .profile-head{text-align:center; padding:12px 0 26px;}
+  .profile-avatar-wrap{position:relative; width:84px; height:84px; margin:0 auto 16px;}
+  .profile-avatar{
+    width:84px; height:84px; border-radius:50%; background:var(--grad-primary); display:flex; align-items:center;
+    justify-content:center; font-family:var(--font-head); font-weight:600; font-size:28px; box-shadow:0 0 0 4px var(--surface);
+  }
+  .status-dot{
+    position:absolute; bottom:4px; right:4px; width:16px; height:16px; border-radius:50%; background:var(--success);
+    border:3px solid var(--bg-1);
+  }
+  .profile-head h2{font-size:19px;}
+  .profile-head .sub{font-size:12.5px; color:var(--text-muted); margin-top:4px;}
+  .stat-strip{
+    display:flex; background:var(--surface); border:1px solid var(--border); border-radius:16px; overflow:hidden; margin-bottom:22px;
+  }
+  .stat-strip .cell{flex:1; text-align:center; padding:18px 0;}
+  .stat-strip .cell + .cell{border-left:1px solid var(--border);}
+  .stat-strip .val{font-family:var(--font-head); font-weight:700; font-size:22px;}
+  .stat-strip .lbl{font-size:11.5px; color:var(--text-muted); margin-top:2px;}
+  .menu-list{display:flex; flex-direction:column; gap:10px;}
+  .menu-row{
+    display:flex; align-items:center; gap:14px; background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:15px 18px; cursor:pointer; transition:border-color .15s;
+  }
+  .menu-row:hover{border-color:var(--border-strong);}
+  .menu-row .t1{font-size:13.5px; font-weight:500; flex:1;}
+  .menu-row.danger .t1{color:var(--danger);}
+
+  /* ---------------- Admin panel ---------------- */
+  .admin-top{
+    display:flex; align-items:center; justify-content:space-between; padding:18px 32px; border-bottom:1px solid var(--border);
+    background:#0E1020;
+  }
+  .admin-top h2{font-size:18px;}
+  .admin-top .right{display:flex; align-items:center; gap:12px;}
+  .lang-pill{
+    display:flex; align-items:center; gap:8px; background:var(--surface); border:1px solid var(--border);
+    border-radius:999px; padding:8px 16px; font-size:12.5px; color:var(--text-secondary);
+  }
+  .icon-btn{
+    width:34px; height:34px; border-radius:9px; background:var(--surface); border:1px solid var(--border);
+    display:flex; align-items:center; justify-content:center; color:var(--text-secondary); cursor:pointer;
+  }
+  .admin-grid{display:grid; grid-template-columns:repeat(4,1fr); gap:16px; margin-bottom:16px;}
+  .admin-stat{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; position:relative; overflow:hidden;
+  }
+  .admin-stat::before{content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--accent, var(--indigo));}
+  .admin-stat .val{font-family:var(--font-head); font-weight:700; font-size:26px;}
+  .admin-stat .lbl{font-size:12px; color:var(--text-muted); margin-top:4px;}
+  .admin-panels{display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-bottom:28px;}
+  .admin-panel-card{
+    background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:20px; min-height:120px;
+    display:flex; flex-direction:column; justify-content:space-between; cursor:pointer; transition:border-color .15s;
+  }
+  .admin-panel-card:hover{border-color:var(--border-strong);}
+  .admin-panel-card .top-row{display:flex; align-items:center; justify-content:space-between;}
+  .section-h{font-family:var(--font-head); font-size:15px; font-weight:600; margin:8px 0 14px;}
+  .config-list{display:flex; flex-direction:column; gap:10px;}
+  .config-row{
+    display:flex; align-items:center; gap:16px; background:var(--surface); border:1px solid var(--border);
+    border-radius:14px; padding:15px 18px; cursor:pointer; transition:border-color .15s;
+  }
+  .config-row:hover{border-color:var(--border-strong);}
+  .config-row .info{flex:1;}
+  .config-row .t1{font-family:var(--font-head); font-weight:600; font-size:14px;}
+  .config-row .t2{font-size:12px; color:var(--text-muted); margin-top:3px;}
+
+  svg{display:block;}
+</style>
+</head>
+<body>
+
+<div class="switcher" id="switcher"></div>
+
+<div class="browser">
+  <div class="chrome-bar">
+    <div class="chrome-dots"><span></span><span></span><span></span></div>
+    <div class="chrome-tab">
+      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#9C99FF" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+      Study Timetable
+    </div>
+    <div class="chrome-url">
+      <svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V7a4 4 0 018 0v4"/></svg>
+      studytime.app/dashboard
+    </div>
+  </div>
+
+  <div class="viewport">
+
+    <!-- ============ REGISTER ============ -->
+    <div class="screen active" id="s-register">
+      <div class="auth-stage">
+        <div class="auth-back" onclick="go('s-login')">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+        </div>
+        <div class="auth-card">
+          <div class="auth-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M16 21v-2a4 4 0 00-4-4H6a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+          </div>
+          <div class="auth-title">Create account</div>
+          <div class="auth-sub">Join us and start learning</div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <input type="text" placeholder="Full name">
+          </div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            <input type="email" placeholder="Email address">
+          </div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.13.96.36 1.9.68 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.9.32 1.85.55 2.81.68A2 2 0 0122 16.92z"/></svg>
+            <input type="text" placeholder="Phone (optional)">
+          </div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" placeholder="Password">
+            <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="field" style="margin-bottom:22px;">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" placeholder="Confirm password">
+            <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <button class="btn btn-primary" onclick="go('s-dashboard')">Create account</button>
+          <div class="auth-switch">Already have an account? <a onclick="go('s-login')">Log in</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ LOGIN ============ -->
+    <div class="screen" id="s-login">
+      <div class="auth-stage">
+        <div class="auth-card">
+          <div class="auth-icon">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5-10-5z"/><path d="M6 12v5c0 1.5 2.5 3 6 3s6-1.5 6-3v-5"/></svg>
+          </div>
+          <div class="auth-title">Welcome back</div>
+          <div class="auth-sub">Log in to continue your learning journey</div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 7l10 6 10-6"/></svg>
+            <input type="email" placeholder="Email address">
+          </div>
+          <div class="field">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+            <input type="password" placeholder="Password">
+            <svg class="eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div class="auth-forgot"><a>Forgot password?</a></div>
+          <button class="btn btn-primary" onclick="go('s-dashboard')">Log in</button>
+          <div class="auth-switch">Don't have an account? <a onclick="go('s-register')">Sign up</a></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ DASHBOARD ============ -->
+    <div class="screen" id="s-dashboard">
+      <div class="app-top">
+        <div class="left">
+          <div class="welcome-avatar">S</div>
+          <div class="welcome-text"><div class="label">Welcome back</div><div class="email">siriyalasrikanth20@gmail.com</div></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="dash-head">
+          <h1>Dashboard</h1>
+          <div class="date-pill">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            20 · 08 · 2026
+          </div>
+        </div>
+        <div class="tile-grid">
+          <div class="tile">
+            <div class="tile-icon" style="background:var(--blue-bg);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            </div>
+            <h3>Timetable</h3>
+            <button class="btn-mini" onclick="go('s-timetable')">Open</button>
+          </div>
+          <div class="tile">
+            <div class="tile-icon" style="background:var(--amber-bg);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>
+            </div>
+            <h3>Books</h3>
+            <button class="btn-mini" onclick="go('s-books')">Open</button>
+          </div>
+          <div class="tile">
+            <div class="tile-icon" style="background:var(--green-bg);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+            </div>
+            <h3>Exams</h3>
+            <button class="btn-mini" onclick="go('s-exams')">Open</button>
+          </div>
+          <div class="tile">
+            <div class="tile-icon" style="background:var(--purple-bg);">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4M8 16v-2M16 16v-2"/></svg>
+            </div>
+            <h3>AI Chatbot</h3>
+            <button class="btn-mini" onclick="go('s-chat')">Open</button>
+          </div>
+        </div>
+      </div>
+      <div class="fab" onclick="go('s-chat')">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg>
+      </div>
+      <div class="bottom-nav">
+        <div class="item active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</div>
+        <div class="item" onclick="go('s-books')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Books</div>
+        <div class="item" onclick="go('s-exams')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Quiz</div>
+        <div class="item" onclick="go('s-profile')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </div>
+    </div>
+
+    <!-- ============ TIMETABLE ============ -->
+    <div class="screen" id="s-timetable">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-dashboard')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Timetable</h2>
+        </div>
+      </div>
+      <div class="content">
+        <p style="font-size:13px; color:var(--text-secondary); margin-bottom:14px;">August 2026</p>
+        <div class="cal-strip">
+          <div class="cal-day"><div class="dow">Mon</div><div class="num">17</div></div>
+          <div class="cal-day"><div class="dow">Tue</div><div class="num">18</div></div>
+          <div class="cal-day"><div class="dow">Wed</div><div class="num">19</div></div>
+          <div class="cal-day active"><div class="dow">Thu</div><div class="num">20</div></div>
+          <div class="cal-day"><div class="dow">Fri</div><div class="num">21</div></div>
+          <div class="cal-day"><div class="dow">Sat</div><div class="num">22</div></div>
+          <div class="cal-day"><div class="dow">Sun</div><div class="num">23</div></div>
+        </div>
+        <div class="empty-state">
+          <div class="icon-wrap"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18M9 15l6 6M15 15l-6 6"/></svg></div>
+          <p>No tasks scheduled for this day.</p>
+          <a><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg>Schedule a task</a>
+        </div>
+      </div>
+      <div class="fab"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5"><path d="M12 5v14M5 12h14"/></svg></div>
+      <div class="bottom-nav">
+        <div class="item" onclick="go('s-dashboard')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</div>
+        <div class="item" onclick="go('s-books')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Books</div>
+        <div class="item" onclick="go('s-exams')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Quiz</div>
+        <div class="item" onclick="go('s-profile')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </div>
+    </div>
+
+    <!-- ============ BOOKS ============ -->
+    <div class="screen" id="s-books">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-dashboard')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Syllabus books</h2>
+        </div>
+      </div>
+      <div class="content">
+        <div class="search-bar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--text-muted)" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+          <input type="text" placeholder="Search by book name or subject...">
+        </div>
+        <div class="filter-row">
+          <span style="color:var(--text-muted);">Exam type</span>
+          <select class="select-pill"><option>All</option></select>
+        </div>
+        <div class="chip-row">
+          <div class="chip active"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M20 6L9 17l-5-5"/></svg>All</div>
+          <div class="chip">Competitive</div>
+        </div>
+        <div class="book-list">
+          <div class="book-card">
+            <div class="book-cover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+            <div class="book-info">
+              <div class="title">RS Aggarwal — Quantitative Aptitude</div>
+              <div class="by">by Reference Material</div>
+              <div class="tag">Subject: banking</div>
+              <div class="desc">Syllabus reference and preparation material.</div>
+              <button class="btn-open"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Open</button>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+            <div class="book-info">
+              <div class="title">RS Aggarwal — Quantitative Aptitude</div>
+              <div class="by">by Reference Material</div>
+              <div class="tag">Subject: railway</div>
+              <div class="desc">Syllabus reference and preparation material.</div>
+              <button class="btn-open"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Open</button>
+            </div>
+          </div>
+          <div class="book-card">
+            <div class="book-cover"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg></div>
+            <div class="book-info">
+              <div class="title">General Knowledge — Essentials</div>
+              <div class="by">by Reference Material</div>
+              <div class="tag">Subject: general studies</div>
+              <div class="desc">Syllabus reference and preparation material.</div>
+              <button class="btn-open"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Open</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="item" onclick="go('s-dashboard')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</div>
+        <div class="item active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Books</div>
+        <div class="item" onclick="go('s-exams')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Quiz</div>
+        <div class="item" onclick="go('s-profile')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </div>
+    </div>
+
+    <!-- ============ EXAMS ============ -->
+    <div class="screen" id="s-exams">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-dashboard')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Exams</h2>
+        </div>
+      </div>
+      <div class="content">
+        <div class="cat-list">
+          <div class="cat-row" onclick="go('s-examcat')">
+            <div class="icon-tile" style="background:var(--purple-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/></svg></div>
+            <div class="info"><div class="t1">Police</div><div class="t2">SI &amp; Constable mock tests</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 9h6M9 13h6M9 17h6"/></svg></div>
+            <div class="info"><div class="t1">Banking</div><div class="t2">IBPS, SBI PO &amp; clerk prep</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--green-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg></div>
+            <div class="info"><div class="t1">Railway</div><div class="t2">RRB NTPC &amp; group D exams</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--amber-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg></div>
+            <div class="info"><div class="t1">SSC</div><div class="t2">SSC CGL, CHSL mock papers</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--purple-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="7" cy="7" r="2"/><circle cx="17" cy="7" r="2"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg></div>
+            <div class="info"><div class="t1">Groups</div><div class="t2">State PSC group 1 &amp; 2</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 21h18M6 21V8l6-4 6 4v13"/></svg></div>
+            <div class="info"><div class="t1">TSPSC</div><div class="t2">Telangana state exams</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="item" onclick="go('s-dashboard')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</div>
+        <div class="item" onclick="go('s-books')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Books</div>
+        <div class="item active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Quiz</div>
+        <div class="item" onclick="go('s-profile')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </div>
+    </div>
+
+    <!-- ============ EXAM CATEGORY (Police) ============ -->
+    <div class="screen" id="s-examcat">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-exams')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Police</h2>
+        </div>
+      </div>
+      <div class="content">
+        <div class="cat-list">
+          <div class="cat-row" onclick="go('s-quizstart')">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div class="info"><div class="t1">Police SI practice</div><div class="t2">100 questions · mixed difficulty</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div class="info"><div class="t1">Police constable practice</div><div class="t2">80 questions · mixed difficulty</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="cat-row">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6"/></svg></div>
+            <div class="info"><div class="t1">Police mock test</div><div class="t2">Full-length timed test</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ QUIZ START MODAL ============ -->
+    <div class="screen" id="s-quizstart">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-examcat')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Police SI practice</h2>
+        </div>
+      </div>
+      <div class="modal-stage">
+        <div class="quiz-modal">
+          <h3>Start Police SI practice</h3>
+          <div class="quiz-option" onclick="go('s-quiz')">
+            <div class="qi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg></div>
+            <div><div class="t1">Practice all questions</div><div class="t2">Review all available questions sequentially.</div></div>
+          </div>
+          <div class="quiz-option" onclick="go('s-quiz')">
+            <div class="qi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 3h5v5M4 20L21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg></div>
+            <div><div class="t1">Random 20 questions</div><div class="t2">Simulate a quick exam with 20 random questions.</div></div>
+          </div>
+          <div class="quiz-option">
+            <div class="qi"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div><div class="t1">Timed mock test</div><div class="t2">100 questions, 100 minutes, exam conditions.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ============ QUIZ QUESTION ============ -->
+    <div class="screen" id="s-quiz">
+      <div class="quiz-top">
+        <div class="left" style="display:flex; align-items:center; gap:14px;">
+          <div class="back-btn" onclick="go('s-quizstart')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Police SI practice quiz</h2>
+        </div>
+        <div class="timer">99:57</div>
+      </div>
+      <div class="progress-wrap">
+        <div class="q-count">Question 1 of 100</div>
+        <div class="progress-bar"><div class="fill"></div></div>
+      </div>
+      <div class="q-text">Which article deals with the Right to Equality?</div>
+      <div class="options">
+        <div class="option"><div class="radio"></div><div class="label">Article 14</div></div>
+        <div class="option"><div class="radio"></div><div class="label">Article 19</div></div>
+        <div class="option"><div class="radio"></div><div class="label">Article 21</div></div>
+        <div class="option"><div class="radio"></div><div class="label">Article 32</div></div>
+      </div>
+      <div class="next-wrap"><button class="btn btn-primary" onclick="go('s-quiz')">Next question</button></div>
+    </div>
+
+    <!-- ============ AI CHATBOT ============ -->
+    <div class="screen" id="s-chat">
+      <div class="chat-top">
+        <div class="back-btn" onclick="go('s-dashboard')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+        <div class="chat-avatar"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/></svg></div>
+        <div><div class="chat-name">StudyTime AI</div><div class="chat-status"><span class="dot"></span>Online · ready</div></div>
+      </div>
+      <div class="chat-body">
+        <div class="bubble">
+          Hi siriyalasrikanth20@gmail.com 👋 I'm your study assistant. I can help you with:
+          <ul>
+            <li><span class="bullet-icon">✓</span>Study timetables</li>
+            <li><span class="bullet-icon">✓</span>Practice questions &amp; MCQs</li>
+            <li><span class="bullet-icon">✓</span>Progress analytics</li>
+            <li><span class="bullet-icon">✓</span>Exam preparation</li>
+            <li><span class="bullet-icon">✓</span>Study strategies</li>
+          </ul>
+          What would you like to do today?
+        </div>
+        <div class="bubble-time">11:30 AM</div>
+      </div>
+      <div class="quick-chips">
+        <div class="quick-chip">Create timetable</div>
+        <div class="quick-chip">Practice questions</div>
+        <div class="quick-chip">Show my progress</div>
+        <div class="quick-chip">Exam preparation</div>
+        <div class="quick-chip">Study tips</div>
+        <div class="quick-chip">Start timer</div>
+      </div>
+      <div class="chat-input-row">
+        <input type="text" placeholder="Ask me anything about your studies...">
+        <button class="send-btn"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></svg></button>
+      </div>
+    </div>
+
+    <!-- ============ PROFILE ============ -->
+    <div class="screen" id="s-profile">
+      <div class="app-top">
+        <div class="left">
+          <div class="back-btn" onclick="go('s-dashboard')"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg></div>
+          <h2>Profile</h2>
+        </div>
+        <div class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 3a2.85 2.85 0 114 4L7.5 20.5 2 22l1.5-5.5z"/></svg></div>
+      </div>
+      <div class="content content-narrow">
+        <div class="profile-head">
+          <div class="profile-avatar-wrap">
+            <div class="profile-avatar">S</div>
+            <div class="status-dot"></div>
+          </div>
+          <h2>siriyalasrikanth20@gmail.com</h2>
+          <div class="sub">Member since Jan 2026</div>
+        </div>
+        <div class="stat-strip">
+          <div class="cell"><div class="val" style="color:var(--amber);">850</div><div class="lbl">Points</div></div>
+          <div class="cell"><div class="val" style="color:var(--blue);">12</div><div class="lbl">Courses</div></div>
+          <div class="cell"><div class="val" style="color:var(--purple);">5</div><div class="lbl">Certificates</div></div>
+        </div>
+        <div class="menu-list">
+          <div class="menu-row">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--blue-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/></svg></div>
+            <div class="t1">My record</div><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="menu-row">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--purple-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 11-2.83 2.83l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 11-2.83-2.83l.06-.06A1.65 1.65 0 004.6 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 112.83-2.83l.06.06A1.65 1.65 0 009 4.6a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 112.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg></div>
+            <div class="t1">Account settings</div><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="menu-row">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--green-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><path d="M18 8a6 6 0 00-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 01-3.46 0"/></svg></div>
+            <div class="t1">Notifications</div><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="menu-row">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--amber-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg></div>
+            <div class="t1">Language</div><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="menu-row">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--blue-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg></div>
+            <div class="t1">Help &amp; support</div><svg class="chev" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="menu-row danger">
+            <div class="icon-tile" style="width:38px; height:38px; background:var(--danger-bg);"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+            <div class="t1">Log out</div>
+          </div>
+        </div>
+      </div>
+      <div class="bottom-nav">
+        <div class="item" onclick="go('s-dashboard')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/></svg>Home</div>
+        <div class="item" onclick="go('s-books')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 016.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 014 19.5v-15A2.5 2.5 0 016.5 2z"/></svg>Books</div>
+        <div class="item" onclick="go('s-exams')"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 8v4l2.5 2.5"/></svg>Quiz</div>
+        <div class="item active"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 4-6 8-6s8 2 8 6"/></svg>Profile</div>
+      </div>
+    </div>
+
+    <!-- ============ ADMIN PANEL ============ -->
+    <div class="screen" id="s-admin">
+      <div class="admin-top">
+        <h2>Admin control panel</h2>
+        <div class="right">
+          <div class="lang-pill"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 010 20 15 15 0 010-20z"/></svg>English</div>
+          <div class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6M1 20v-6h6"/><path d="M3.51 9a9 9 0 0114.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0020.49 15"/></svg></div>
+          <div class="icon-btn"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--danger)" stroke-width="2"><path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/></svg></div>
+        </div>
+      </div>
+      <div class="content">
+        <div class="admin-grid">
+          <div class="admin-stat" style="--accent:var(--purple);"><div class="val">1,921</div><div class="lbl">Questions</div></div>
+          <div class="admin-stat" style="--accent:var(--blue);"><div class="val">39</div><div class="lbl">Users</div></div>
+          <div class="admin-stat" style="--accent:var(--amber);"><div class="val">29</div><div class="lbl">Books</div></div>
+          <div class="admin-stat" style="--accent:var(--green);"><div class="val">21</div><div class="lbl">Exams</div></div>
+          <div class="admin-stat" style="--accent:var(--purple);"><div class="val">10</div><div class="lbl">Exam categories</div></div>
+          <div class="admin-stat" style="--accent:var(--blue);"><div class="val">0</div><div class="lbl">Exam attempts</div></div>
+          <div class="admin-stat" style="--accent:var(--danger);"><div class="val">12</div><div class="lbl">Support issues</div></div>
+          <div class="admin-stat" style="--accent:var(--green);"><div class="val">98.4%</div><div class="lbl">Uptime this month</div></div>
+        </div>
+
+        <div class="section-h">Configuration</div>
+        <div class="config-list">
+          <div class="config-row">
+            <div class="icon-tile" style="background:var(--blue-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--blue)" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+            <div class="info"><div class="t1">Add question</div><div class="t2">Inject bilingual multiple choice questions to exam collections</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="config-row">
+            <div class="icon-tile" style="background:var(--purple-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--purple)" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 13l3-3 3 3 5-5"/></svg></div>
+            <div class="info"><div class="t1">Student 360° tracker</div><div class="t2">Monitor student learning times, exam scores, book reads and strengths</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="config-row">
+            <div class="icon-tile" style="background:var(--amber-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--amber)" stroke-width="2"><path d="M3 18v-6a9 9 0 0118 0v6"/><path d="M21 19a2 2 0 01-2 2h-1a2 2 0 01-2-2v-3a2 2 0 012-2h3zM3 19a2 2 0 002 2h1a2 2 0 002-2v-3a2 2 0 00-2-2H3z"/></svg></div>
+            <div class="info"><div class="t1">Student support issues</div><div class="t2">View and resolve issues or feedback reported by students</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+          <div class="config-row">
+            <div class="icon-tile" style="background:var(--green-bg);"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="var(--green)" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg></div>
+            <div class="info"><div class="t1">Add timetable template</div><div class="t2">Configure general syllabus dates and topic list template schedules</div></div>
+            <svg class="chev" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18l6-6-6-6"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const screens = [
+    ['s-register','Register'],
+    ['s-login','Login'],
+    ['s-dashboard','Dashboard'],
+    ['s-timetable','Timetable'],
+    ['s-books','Books'],
+    ['s-exams','Exams'],
+    ['s-examcat','Police (category)'],
+    ['s-quizstart','Quiz start'],
+    ['s-quiz','Quiz question'],
+    ['s-chat','AI chatbot'],
+    ['s-profile','Profile'],
+    ['s-admin','Admin panel'],
+  ];
+  const switcher = document.getElementById('switcher');
+  screens.forEach(([id,label])=>{
+    const b = document.createElement('button');
+    b.textContent = label;
+    b.onclick = ()=>go(id);
+    b.id = 'btn-'+id;
+    switcher.appendChild(b);
+  });
+  function go(id){
+    document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    document.querySelectorAll('.switcher button').forEach(b=>b.classList.remove('active'));
+    document.getElementById('btn-'+id).classList.add('active');
+  }
+  go('s-register');
+</script>
+</body>
+</html>

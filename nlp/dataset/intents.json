@@ -1,0 +1,72 @@
+{
+    "intents": [
+        {
+            "tag": "GREETING",
+            "patterns": ["hi", "hello", "hey", "good morning", "good afternoon", "good evening", "namaste", "yo", "greetings", "hi there", "hello ai", "namaskar", "helo", "hai", "howdy", "hiya"],
+            "responses": []
+        },
+        {
+            "tag": "GENERATE_QUESTIONS",
+            "patterns": [
+                "give me questions on", "generate mcqs for", "i want to practice", "test me on", "quiz me on",
+                "give me 10 questions on", "generate a test for", "questions on indian history", "practice test for police exam",
+                "mcqs for ssc", "give me questions", "can you generate a quiz", "generate questions",
+                "create a quiz", "make a test", "i want to be tested", "practice exam", "give me mcqs",
+                "questions on operating systems", "questions on computer networks", "questions on dbms",
+                "questions on polity", "questions on geography", "questions on general science",
+                "questions on aptitude", "questions on reasoning", "10 mcqs on", "5 questions on",
+                "20 questions on", "hard questions on", "easy questions on", "medium questions on",
+                "prepare me for", "practice for upsc", "practice for ssc", "practice for railway",
+                "practice for banking", "practice for police", "mock test for", "sample questions",
+                "competitive exam questions", "generate hard questions", "generate easy questions",
+                "questions about", "test my knowledge on", "quiz on", "exam on"
+            ],
+            "responses": []
+        },
+        {
+            "tag": "GENERATE_MORE",
+            "patterns": [
+                "give me more", "generate more", "i need more questions", "next batch", "more mcqs",
+                "give me 10 more", "more questions please", "generate next batch", "next set",
+                "continue", "keep going", "more practice", "another set", "next questions",
+                "give more", "10 more questions", "5 more questions"
+            ],
+            "responses": []
+        },
+        {
+            "tag": "EXPLAIN_CONCEPT",
+            "patterns": [
+                "what is", "explain", "how does", "define", "tell me about", "describe",
+                "what do you mean by", "can you explain", "what is photosynthesis", "explain osi model",
+                "how does gravity work", "what is cloud computing", "why is", "when was",
+                "who invented", "what causes", "how to understand", "meaning of", "definition of",
+                "explain the concept", "what are", "tell me the difference between", "compare",
+                "what does", "how does it work", "i want to understand", "clarify"
+            ],
+            "responses": []
+        },
+        {
+            "tag": "MATH",
+            "patterns": [
+                "solve", "calculate", "compute", "what is the value of", "find x in",
+                "solve the equation", "integral of", "derivative of", "math problem", "solve 3x+5=10",
+                "calculate area of circle", "find the answer", "simplify", "evaluate",
+                "what is 2+2", "percentage of", "find the lcm", "find the hcf",
+                "profit and loss", "simple interest", "compound interest calculation",
+                "speed distance time", "find the ratio", "solve arithmetic"
+            ],
+            "responses": []
+        },
+        {
+            "tag": "CODING",
+            "patterns": [
+                "write a python code for", "how to program", "write a c++ function to", "java code for",
+                "debug this", "write an algorithm", "create a script that", "how to code",
+                "write a sorting algorithm", "write code", "write a program", "program for",
+                "implement", "create a function", "build a", "write a javascript",
+                "python script", "code for", "how do i code", "write sql query"
+            ],
+            "responses": []
+        }
+    ]
+}

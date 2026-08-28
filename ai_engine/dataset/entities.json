@@ -1,0 +1,60 @@
+{
+    "dictionaries": {
+        "SUBJECT": {
+            "maths": "Mathematics",
+            "mathematics": "Mathematics",
+            "physics": "Physics",
+            "chemistry": "Chemistry",
+            "computer science": "Computer Science",
+            "cs": "Computer Science",
+            "biology": "Biology",
+            "history": "History",
+            "geography": "Geography",
+            "english": "English",
+            "dbms": "DBMS",
+            "database": "DBMS",
+            "operating systems": "Operating Systems",
+            "os": "Operating Systems",
+            "networking": "Computer Networks",
+            "computer networks": "Computer Networks",
+            "ai": "Artificial Intelligence",
+            "artificial intelligence": "Artificial Intelligence",
+            "machine learning": "Machine Learning",
+            "ml": "Machine Learning",
+            "reasoning": "Reasoning",
+            "aptitude": "Aptitude",
+            "general knowledge": "General Knowledge",
+            "gk": "General Knowledge"
+        },
+        "EXAM": {
+            "police si": "Police SI",
+            "si": "Police SI",
+            "groups": "Groups",
+            "banking": "Banking",
+            "bank": "Banking",
+            "railway": "Railway",
+            "rrb": "Railway",
+            "upsc": "UPSC",
+            "ssc": "SSC"
+        },
+        "DIFFICULTY": {
+            "easy": "Easy",
+            "simple": "Easy",
+            "medium": "Medium",
+            "moderate": "Medium",
+            "hard": "Hard",
+            "difficult": "Hard",
+            "tough": "Hard"
+        }
+    },
+    "regex": {
+        "TIME": [
+            "\\b(today|tomorrow|yesterday)\\b",
+            "\\b(next week|next month|this weekend)\\b",
+            "\\b(\\d{1,2}\\s*(?:am|pm))\\b"
+        ],
+        "NUMBER": [
+            "\\b(\\d+)\\b"
+        ]
+    }
+}

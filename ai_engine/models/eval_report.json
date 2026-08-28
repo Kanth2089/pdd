@@ -1,0 +1,229 @@
+{
+    "evaluated_at": "2026-08-24T11:07:42.164462",
+    "test_set_size": 31,
+    "num_intents": 20,
+    "metrics": {
+        "accuracy": 0.4839,
+        "precision": 0.4151,
+        "recall": 0.4839,
+        "f1_score": 0.4187
+    },
+    "per_intent_report": {
+        "add_book": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+        },
+        "add_question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "admin_help": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+        },
+        "app_overview": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+        },
+        "books_help": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+        },
+        "create_timetable": {
+            "precision": 0.4,
+            "recall": 1.0,
+            "f1-score": 0.5714285714285714,
+            "support": 2.0
+        },
+        "delete_question": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "delete_timetable": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "edit_timetable": {
+            "precision": 0.3333333333333333,
+            "recall": 0.5,
+            "f1-score": 0.4,
+            "support": 2.0
+        },
+        "exam_help": {
+            "precision": 0.2,
+            "recall": 0.5,
+            "f1-score": 0.2857142857142857,
+            "support": 2.0
+        },
+        "general_app_help": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 2.0
+        },
+        "goodbye": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "greeting": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "login_help": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1-score": 1.0,
+            "support": 1.0
+        },
+        "notification_help": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "profile_help": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "progress_help": {
+            "precision": 1.0,
+            "recall": 0.5,
+            "f1-score": 0.6666666666666666,
+            "support": 2.0
+        },
+        "question_help": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+        },
+        "register_help": {
+            "precision": 0.0,
+            "recall": 0.0,
+            "f1-score": 0.0,
+            "support": 1.0
+        },
+        "timetable_help": {
+            "precision": 0.6666666666666666,
+            "recall": 1.0,
+            "f1-score": 0.8,
+            "support": 2.0
+        },
+        "macro avg": {
+            "precision": 0.39666666666666667,
+            "recall": 0.45,
+            "f1-score": 0.3995238095238095,
+            "support": 31.0
+        },
+        "weighted avg": {
+            "precision": 0.41505376344086026,
+            "recall": 0.4838709677419355,
+            "f1-score": 0.4187403993855607,
+            "support": 31.0
+        }
+    },
+    "confidence_distribution": {
+        "mean_confidence": 0.4943,
+        "min_confidence": 0.0724,
+        "max_confidence": 0.9785,
+        "pct_above_0.7": 22.6,
+        "pct_below_0.45": 54.8
+    },
+    "top_misclassified_pairs": [
+        {
+            "true": "delete_timetable",
+            "pred": "edit_timetable",
+            "count": 2
+        },
+        {
+            "true": "add_question",
+            "pred": "create_timetable",
+            "count": 1
+        },
+        {
+            "true": "add_question",
+            "pred": "delete_question",
+            "count": 1
+        },
+        {
+            "true": "books_help",
+            "pred": "exam_help",
+            "count": 1
+        },
+        {
+            "true": "delete_question",
+            "pred": "add_question",
+            "count": 1
+        },
+        {
+            "true": "edit_timetable",
+            "pred": "profile_help",
+            "count": 1
+        },
+        {
+            "true": "exam_help",
+            "pred": "timetable_help",
+            "count": 1
+        },
+        {
+            "true": "general_app_help",
+            "pred": "app_overview",
+            "count": 1
+        },
+        {
+            "true": "general_app_help",
+            "pred": "exam_help",
+            "count": 1
+        },
+        {
+            "true": "goodbye",
+            "pred": "exam_help",
+            "count": 1
+        },
+        {
+            "true": "greeting",
+            "pred": "exam_help",
+            "count": 1
+        },
+        {
+            "true": "notification_help",
+            "pred": "create_timetable",
+            "count": 1
+        },
+        {
+            "true": "profile_help",
+            "pred": "notification_help",
+            "count": 1
+        },
+        {
+            "true": "progress_help",
+            "pred": "question_help",
+            "count": 1
+        },
+        {
+            "true": "register_help",
+            "pred": "create_timetable",
+            "count": 1
+        }
+    ]
+}

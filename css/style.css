@@ -82,6 +82,7 @@ h1, h2, h3 {
     letter-spacing: -0.025em;
     background: linear-gradient(135deg, #ffffff 30%, #a5b4fc 100%);
     -webkit-background-clip: text;
+    background-clip: text;
     -webkit-text-fill-color: transparent;
 }
 
@@ -422,4 +423,69 @@ tr:hover {
         opacity: 1;
         transform: translateY(0);
     }
+}
+
+/* ==========================================
+   ADDED FOR ADMIN & REGISTRATION
+   ========================================== */
+
+/* ADMIN BUTTONS */
+.admin-btn {
+    max-height: 48px;
+    padding: 10px 20px;
+    font-size: 15px;
+    border-radius: 12px;
+}
+.admin-btn-compact {
+    max-height: 42px;
+    padding: 8px 16px;
+    font-size: 14px;
+    border-radius: 10px;
+}
+.admin-btn-container {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-top: 16px;
+}
+.admin-btn-container button {
+    margin-top: 0;
+    width: auto;
+    flex: 1;
+    max-width: 200px;
+}
+
+/* PASSWORD INPUT WRAPPER */
+.password-wrapper {
+    position: relative;
+    width: 100%;
+}
+.password-wrapper input {
+    width: 100%;
+    padding-right: 45px;
+}
+.password-toggle {
+    position: absolute;
+    right: 15px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #94a3b8;
+    cursor: pointer;
+    font-size: 18px;
+    padding: 0;
+    margin: 0;
+    width: auto;
+    box-shadow: none;
+}
+.password-toggle:hover {
+    color: #ffffff;
+    background: none;
+    box-shadow: none;
+    transform: translateY(-50%);
+}
+.password-toggle:focus {
+    outline: none;
+    box-shadow: none;
 }

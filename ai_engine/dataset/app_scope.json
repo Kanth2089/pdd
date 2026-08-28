@@ -1,0 +1,616 @@
+{
+    "examples": [
+        {
+            "text": "hello",
+            "label": "in_scope"
+        },
+        {
+            "text": "hi",
+            "label": "in_scope"
+        },
+        {
+            "text": "hey",
+            "label": "in_scope"
+        },
+        {
+            "text": "good morning",
+            "label": "in_scope"
+        },
+        {
+            "text": "help",
+            "label": "in_scope"
+        },
+        {
+            "text": "what can you do",
+            "label": "in_scope"
+        },
+        {
+            "text": "how do I login",
+            "label": "in_scope"
+        },
+        {
+            "text": "login cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "login kuda kaadu",
+            "label": "in_scope"
+        },
+        {
+            "text": "forgot password",
+            "label": "in_scope"
+        },
+        {
+            "text": "can I register a new account",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to sign up",
+            "label": "in_scope"
+        },
+        {
+            "text": "registration ela cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "where is my dashboard",
+            "label": "in_scope"
+        },
+        {
+            "text": "dashboard open cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to create a timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "create timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "create study timetables",
+            "label": "in_scope"
+        },
+        {
+            "text": "make a timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "generate timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "timetable create cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "timetable ela create cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "study schedule create cheyyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "show my timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "view timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "my timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "naa timetable chupinchu",
+            "label": "in_scope"
+        },
+        {
+            "text": "edit timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "delete timetable",
+            "label": "in_scope"
+        },
+        {
+            "text": "timetable update",
+            "label": "in_scope"
+        },
+        {
+            "text": "where can I find books",
+            "label": "in_scope"
+        },
+        {
+            "text": "show me books",
+            "label": "in_scope"
+        },
+        {
+            "text": "books ekkada unnayi",
+            "label": "in_scope"
+        },
+        {
+            "text": "open books",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to download a book",
+            "label": "in_scope"
+        },
+        {
+            "text": "book download cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "save book offline",
+            "label": "in_scope"
+        },
+        {
+            "text": "how many books are available",
+            "label": "in_scope"
+        },
+        {
+            "text": "total books",
+            "label": "in_scope"
+        },
+        {
+            "text": "how do I take an exam",
+            "label": "in_scope"
+        },
+        {
+            "text": "start exam",
+            "label": "in_scope"
+        },
+        {
+            "text": "exam start cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "practice questions of history",
+            "label": "in_scope"
+        },
+        {
+            "text": "please give me practice questions of history",
+            "label": "in_scope"
+        },
+        {
+            "text": "give me questions on maths",
+            "label": "in_scope"
+        },
+        {
+            "text": "generate mcq questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "practice questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "mcq questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "give me questions on science",
+            "label": "in_scope"
+        },
+        {
+            "text": "generate questions on telugu",
+            "label": "in_scope"
+        },
+        {
+            "text": "questions generate cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "exam questions chupinchu",
+            "label": "in_scope"
+        },
+        {
+            "text": "questions on gk",
+            "label": "in_scope"
+        },
+        {
+            "text": "practice questions for banking",
+            "label": "in_scope"
+        },
+        {
+            "text": "railway exam questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "police exam preparation questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "banking exam mcq",
+            "label": "in_scope"
+        },
+        {
+            "text": "give me hard questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "easy questions generate cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to change my profile name",
+            "label": "in_scope"
+        },
+        {
+            "text": "profile edit cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "update profile",
+            "label": "in_scope"
+        },
+        {
+            "text": "change name in profile",
+            "label": "in_scope"
+        },
+        {
+            "text": "how can admin add a book",
+            "label": "in_scope"
+        },
+        {
+            "text": "admin book add cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "admin panel lo book upload",
+            "label": "in_scope"
+        },
+        {
+            "text": "how many questions are available",
+            "label": "in_scope"
+        },
+        {
+            "text": "total questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "how many users are registered",
+            "label": "in_scope"
+        },
+        {
+            "text": "total users",
+            "label": "in_scope"
+        },
+        {
+            "text": "how does the ai chatbot work",
+            "label": "in_scope"
+        },
+        {
+            "text": "chatbot features",
+            "label": "in_scope"
+        },
+        {
+            "text": "app features enti",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to use this app",
+            "label": "in_scope"
+        },
+        {
+            "text": "change language",
+            "label": "in_scope"
+        },
+        {
+            "text": "how many hours did I study",
+            "label": "in_scope"
+        },
+        {
+            "text": "my progress",
+            "label": "in_scope"
+        },
+        {
+            "text": "study hours",
+            "label": "in_scope"
+        },
+        {
+            "text": "app settings",
+            "label": "in_scope"
+        },
+        {
+            "text": "notifications",
+            "label": "in_scope"
+        },
+        {
+            "text": "focus timer",
+            "label": "in_scope"
+        },
+        {
+            "text": "logout cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to logout",
+            "label": "in_scope"
+        },
+        {
+            "text": "exam categories",
+            "label": "in_scope"
+        },
+        {
+            "text": "school category",
+            "label": "in_scope"
+        },
+        {
+            "text": "college subjects",
+            "label": "in_scope"
+        },
+        {
+            "text": "competitive exam preparation",
+            "label": "in_scope"
+        },
+        {
+            "text": "upsc preparation",
+            "label": "in_scope"
+        },
+        {
+            "text": "groups preparation",
+            "label": "in_scope"
+        },
+        {
+            "text": "si police preparation",
+            "label": "in_scope"
+        },
+        {
+            "text": "study notes",
+            "label": "in_scope"
+        },
+        {
+            "text": "study notes generate cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "analytics chupinchu",
+            "label": "in_scope"
+        },
+        {
+            "text": "reminder set cheyali",
+            "label": "in_scope"
+        },
+        {
+            "text": "user activity",
+            "label": "in_scope"
+        },
+        {
+            "text": "marks",
+            "label": "in_scope"
+        },
+        {
+            "text": "score chupinchu",
+            "label": "in_scope"
+        },
+        {
+            "text": "weak subjects",
+            "label": "in_scope"
+        },
+        {
+            "text": "strong subjects",
+            "label": "in_scope"
+        },
+        {
+            "text": "how to navigate the app",
+            "label": "in_scope"
+        },
+        {
+            "text": "What is the capital of India",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Who is Elon Musk",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Write a Python program",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "What is today's weather",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Tell me a joke",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "What is machine learning in general",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "How to make chicken biryani",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Who won the cricket world cup",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Translate this sentence to French",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Give me stock market tips",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Write a poem about love",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "What is the meaning of life",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Who is Virat Kohli",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Write Java code",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "How tall is Mount Everest",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Tell me about the history of Rome",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Give me a recipe for cake",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Can you sing a song",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Who is the Prime Minister of Australia",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "What is quantum physics",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "Tell me a story",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "What movies are popular",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "solve this math problem 2 plus 2",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "who invented the telephone",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "what is the latest news",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "recommend me a restaurant",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "book a flight ticket",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "play some music",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "set a reminder for my dentist appointment",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "what is bitcoin price",
+            "label": "out_of_scope"
+        },
+        {
+            "text": "tell me about history",
+            "label": "in_scope"
+        },
+        {
+            "text": "tell some points about modern history",
+            "label": "in_scope"
+        },
+        {
+            "text": "geography notes please",
+            "label": "in_scope"
+        },
+        {
+            "text": "explain maths",
+            "label": "in_scope"
+        },
+        {
+            "text": "science basics",
+            "label": "in_scope"
+        },
+        {
+            "text": "what is polity",
+            "label": "in_scope"
+        },
+        {
+            "text": "economics questions",
+            "label": "in_scope"
+        },
+        {
+            "text": "history concepts",
+            "label": "in_scope"
+        },
+        {
+            "text": "modern history",
+            "label": "in_scope"
+        },
+        {
+            "text": "indian history",
+            "label": "in_scope"
+        },
+        {
+            "text": "indian geography",
+            "label": "in_scope"
+        },
+        {
+            "text": "reasoning tricks",
+            "label": "in_scope"
+        },
+        {
+            "text": "aptitude formulas",
+            "label": "in_scope"
+        },
+        {
+            "text": "english grammar rules",
+            "label": "in_scope"
+        },
+        {
+            "text": "general knowledge facts",
+            "label": "in_scope"
+        },
+        {
+            "text": "current affairs",
+            "label": "in_scope"
+        },
+        {
+            "text": "physics notes",
+            "label": "in_scope"
+        },
+        {
+            "text": "chemistry formulas",
+            "label": "in_scope"
+        },
+        {
+            "text": "biology topics",
+            "label": "in_scope"
+        },
+        {
+            "text": "tell me about the constitution",
+            "label": "in_scope"
+        },
+        {
+            "text": "I want to study history",
+            "label": "in_scope"
+        },
+        {
+            "text": "help me with maths",
+            "label": "in_scope"
+        },
+        {
+            "text": "can you teach me science",
+            "label": "in_scope"
+        }
+    ]
+}

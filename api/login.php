@@ -34,50 +34,118 @@ if (!$google_login && (empty($email) || empty($password))) {
     exit();
 }
 
-$email = $conn->real_escape_string($email);
-if (!$google_login) {
-    $password = $conn->real_escape_string($password);
-}
-
 if ($google_login) {
-    $sql = "SELECT * FROM users WHERE email='$email'";
-} else {
-    $sql = "SELECT * FROM users WHERE email='$email' AND password='$password'";
-}
-$result = $conn->query($sql);
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
 
-if ($result && $result->num_rows > 0) {
-    $row = $result->fetch_assoc();
-    echo json_encode([
-        "status" => "success",
-        "message" => "Login successful",
-        "user" => [
-            "id" => $row['id'],
-            "username" => $row['username'],
-            "email" => $row['email'],
-            "language" => $row['language'] ?? 'English'
-        ]
-    ]);
-} else if ($google_login) {
-    // Register Google user automatically
-    $username = explode('@', $email)[0];
-    $sqlInsert = "INSERT INTO users (username, email, password, language) VALUES ('$username', '$email', 'google_auth_placeholder', 'English')";
-    if ($conn->query($sqlInsert) === TRUE) {
-        $newId = $conn->insert_id;
+    if ($result && $result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        $userId = $row['id'];
+        $logStmt = $conn->prepare("INSERT INTO user_records (user_id, event_type, detail) VALUES (?, 'login', '')");
+        $logStmt->bind_param("i", $userId);
+        $logStmt->execute();
+        $logStmt->close();
+
         echo json_encode([
             "status" => "success",
             "message" => "Login successful",
             "user" => [
-                "id" => $newId,
-                "username" => $username,
-                "email" => $email,
-                "language" => 'English'
+                "id" => $userId,
+                "username" => $row['username'],
+                "email" => $row['email'],
+                "password" => "", // Do not return hashed password
+                "language" => $row['language'] ?? 'English'
             ]
         ]);
     } else {
-        echo json_encode(["status" => "error", "message" => "Failed to create Google user: " . $conn->error]);
+        // Register Google user automatically
+        $username = isset($data['name']) ? trim($data['name']) : explode('@', $email)[0];
+        $defaultPassword = "google_oauth_placeholder";
+        
+        $insertStmt = $conn->prepare("INSERT INTO users (username, email, password, language) VALUES (?, ?, ?, 'English')");
+        $insertStmt->bind_param("sss", $username, $email, $defaultPassword);
+        
+        if ($insertStmt->execute()) {
+            $newId = $insertStmt->insert_id;
+            
+            $logStmt = $conn->prepare("INSERT INTO user_records (user_id, event_type, detail) VALUES (?, 'login', '')");
+            $logStmt->bind_param("i", $newId);
+            $logStmt->execute();
+            $logStmt->close();
+            
+            echo json_encode([
+                "status" => "success",
+                "message" => "Login successful",
+                "user" => [
+                    "id" => $newId,
+                    "username" => $username,
+                    "email" => $email,
+                    "password" => "",
+                    "language" => 'English'
+                ]
+            ]);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Failed to create Google user: " . $insertStmt->error]);
+        }
+        $insertStmt->close();
     }
+    $stmt->close();
 } else {
-    echo json_encode(["status" => "error", "message" => "Invalid email or password"]);
+    $stmt = $conn->prepare("SELECT * FROM users WHERE email = ?");
+    $stmt->bind_param("s", $email);
+    $stmt->execute();
+    $result = $stmt->get_result();
+    
+    if ($result && $result->num_rows > 0) {
+        $row = $result->fetch_assoc();
+        
+        // Backward compatibility: Check if it's a new hash or old plain text password
+        $isPasswordValid = false;
+        $needsRehash = false;
+
+        if (password_verify($password, $row['password'])) {
+            $isPasswordValid = true;
+        } else if ($password === $row['password']) {
+            $isPasswordValid = true;
+            $needsRehash = true;
+        }
+        
+        if ($isPasswordValid) {
+            $userId = $row['id'];
+
+            // Rehash password for legacy users
+            if ($needsRehash) {
+                $newHash = password_hash($password, PASSWORD_DEFAULT);
+                $updateStmt = $conn->prepare("UPDATE users SET password = ? WHERE id = ?");
+                $updateStmt->bind_param("si", $newHash, $userId);
+                $updateStmt->execute();
+                $updateStmt->close();
+            }
+
+            $logStmt = $conn->prepare("INSERT INTO user_records (user_id, event_type, detail) VALUES (?, 'login', '')");
+            $logStmt->bind_param("i", $userId);
+            $logStmt->execute();
+            $logStmt->close();
+            
+            echo json_encode([
+                "status" => "success",
+                "message" => "Login successful",
+                "user" => [
+                    "id" => $userId,
+                    "username" => $row['username'],
+                    "email" => $row['email'],
+                    "password" => "", // Do not return hash
+                    "language" => $row['language'] ?? 'English'
+                ]
+            ]);
+        } else {
+            echo json_encode(["status" => "error", "message" => "Invalid email or password"]);
+        }
+    } else {
+        echo json_encode(["status" => "error", "message" => "Invalid email or password"]);
+    }
+    $stmt->close();
 }
 ?>

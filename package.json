@@ -1,0 +1,10 @@
+{
+  "devDependencies": {
+    "gh-pages": "^6.3.0",
+    "mocha": "^11.7.6",
+    "selenium-webdriver": "^4.45.0"
+  },
+  "dependencies": {
+    "mysql2": "^3.23.3"
+  }
+}

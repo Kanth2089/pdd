@@ -105,6 +105,16 @@ $language = $_SESSION['language'];
                     <?php echo ($language == "Telugu") ? "తెరవండి" : "Open"; ?>
                 </a>
             </div>
+
+            <!-- AI CHATBOT CARD -->
+            <div class="dashboard-card" style="border: 1px solid rgba(99, 102, 241, 0.4); background: rgba(99, 102, 241, 0.05);">
+                <h3>
+                    <?php echo ($language == "Telugu") ? "🤖 AI చాట్‌బాట్" : "🤖 AI Chatbot"; ?>
+                </h3>
+                <a href="ai_chatbot.php" class="btn-open" style="background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);">
+                    <?php echo ($language == "Telugu") ? "తెరవండి" : "Open"; ?>
+                </a>
+            </div>
         </div>
     </div>
 

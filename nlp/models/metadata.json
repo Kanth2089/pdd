@@ -1,0 +1,29 @@
+{
+    "best_model": "Linear SVM",
+    "evaluation": {
+        "Accuracy": 0.9988028731045491,
+        "Precision": 0.998814674227917,
+        "Recall": 0.9988028731045491,
+        "F1_Score": 0.9988046714932458
+    },
+    "all_results": {
+        "Logistic Regression": {
+            "Accuracy": 0.9970071827613727,
+            "Precision": 0.997102909800676,
+            "Recall": 0.9970071827613727,
+            "F1_Score": 0.9970264230461228
+        },
+        "Linear SVM": {
+            "Accuracy": 0.9988028731045491,
+            "Precision": 0.998814674227917,
+            "Recall": 0.9988028731045491,
+            "F1_Score": 0.9988046714932458
+        },
+        "Random Forest": {
+            "Accuracy": 0.9970071827613727,
+            "Precision": 0.9970453480185661,
+            "Recall": 0.9970071827613727,
+            "F1_Score": 0.9970167474335015
+        }
+    }
+}

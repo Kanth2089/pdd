@@ -17,7 +17,7 @@ if ($method === 'GET') {
     
     if (!empty($category)) {
         $category = $conn->real_escape_string($category);
-        $sql = "SELECT * FROM books WHERE category LIKE '%$category%'";
+        $sql = "SELECT * FROM books WHERE LOWER(category) = LOWER('$category')";
     } else {
         $sql = "SELECT * FROM books";
     }
@@ -39,24 +39,51 @@ if ($method === 'GET') {
     echo json_encode(["status" => "success", "books" => $books]);
     
 } elseif ($method === 'POST') {
-    $data = json_decode(file_get_contents("php://input"), true);
+    // Check if form data is sent instead of JSON
+    $category = isset($_POST['category']) ? trim($_POST['category']) : '';
+    $book_name = isset($_POST['book_name']) ? trim($_POST['book_name']) : '';
+    $book_link = isset($_POST['book_link']) ? trim($_POST['book_link']) : '';
     
-    $category = "";
-    $book_name = "";
-    $book_link = "";
-    
-    if (isset($data['category'])) {
-        $category = trim($data['category']);
-        $book_name = trim($data['book_name']);
-        $book_link = trim($data['book_link']);
-    } else {
-        if (isset($_POST['category'])) $category = trim($_POST['category']);
-        if (isset($_POST['book_name'])) $book_name = trim($_POST['book_name']);
-        if (isset($_POST['book_link'])) $book_link = trim($_POST['book_link']);
+    // If empty, try checking JSON
+    if (empty($category) || empty($book_name)) {
+        $data = json_decode(file_get_contents("php://input"), true);
+        if ($data) {
+            $category = isset($data['category']) ? trim($data['category']) : '';
+            $book_name = isset($data['book_name']) ? trim($data['book_name']) : '';
+            $book_link = isset($data['book_link']) ? trim($data['book_link']) : '';
+        }
     }
     
-    if (empty($category) || empty($book_name) || empty($book_link)) {
-        echo json_encode(["status" => "error", "message" => "All fields (category, book_name, book_link) are required"]);
+    if (empty($category) || empty($book_name)) {
+        echo json_encode(["status" => "error", "message" => "All fields (category, book_name) are required"]);
+        exit();
+    }
+
+    // Handle PDF Upload
+    if (isset($_FILES['pdf_file']) && $_FILES['pdf_file']['error'] === UPLOAD_ERR_OK) {
+        $upload_dir = __DIR__ . '/../uploads/books/';
+        if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0777, true);
+        }
+        
+        $file_name = time() . '_' . basename($_FILES['pdf_file']['name']);
+        $target_path = $upload_dir . $file_name;
+        
+        if (move_uploaded_file($_FILES['pdf_file']['tmp_name'], $target_path)) {
+            // Generate a web accessible URL. Using a relative URL to allow it to work across IPs/localhost.
+            // When fetched from app, frontend should prepend baseUrl if needed, or we just store full URL.
+            // Since it's for studyapp, let's try to construct the base URL.
+            $protocol = isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] === 'on' ? 'https' : 'http';
+            $host = $_SERVER['HTTP_HOST']; // Usually localhost or IP
+            $book_link = "$protocol://$host/studyapp/uploads/books/" . $file_name;
+        } else {
+            echo json_encode(["status" => "error", "message" => "Failed to move uploaded file"]);
+            exit();
+        }
+    }
+    
+    if (empty($book_link)) {
+        echo json_encode(["status" => "error", "message" => "A PDF file or a PDF URL is required"]);
         exit();
     }
     

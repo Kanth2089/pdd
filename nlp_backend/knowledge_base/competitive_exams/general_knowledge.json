@@ -1,0 +1,51 @@
+[
+  {
+    "question": "What is the capital of India?",
+    "category": "General Knowledge",
+    "exam": "Competitive Exams",
+    "answer": "New Delhi is the capital of India.",
+    "explanation": "New Delhi was made the capital of India in 1911, shifting from Calcutta."
+  },
+  {
+    "question": "Who is known as the Father of the Indian Constitution?",
+    "category": "Indian Polity",
+    "exam": "Competitive Exams",
+    "answer": "Dr. B. R. Ambedkar",
+    "explanation": "Dr. B. R. Ambedkar played a leading role in drafting the Constitution of India."
+  },
+  {
+    "question": "What is the SI unit of force?",
+    "category": "General Science",
+    "exam": "Competitive Exams",
+    "answer": "Newton (N)",
+    "explanation": "The SI unit of force is the Newton, named after Sir Isaac Newton."
+  },
+  {
+    "question": "Explain photosynthesis.",
+    "category": "General Science",
+    "exam": "Competitive Exams",
+    "answer": "Photosynthesis is the process by which green plants use sunlight, carbon dioxide, and water to synthesize food, releasing oxygen as a byproduct.",
+    "explanation": "It occurs primarily in the chloroplasts of plant cells."
+  },
+  {
+    "question": "What is the role of the President of India?",
+    "category": "Indian Polity",
+    "exam": "Competitive Exams",
+    "answer": "The President is the ceremonial head of state of India and the commander-in-chief of the Indian Armed Forces.",
+    "explanation": "While executive powers are formally vested in the President, they are generally exercised on the advice of the Prime Minister and the Council of Ministers."
+  },
+  {
+    "question": "What subjects are important for Police SI?",
+    "category": "General Knowledge",
+    "exam": "Police SI",
+    "answer": "Important subjects for Police SI exams include General Knowledge, Current Affairs, Indian History, Indian Polity, Geography, General Science, Quantitative Aptitude, and Logical Reasoning.",
+    "explanation": "These subjects test both physical readiness context and intellectual capability for law enforcement."
+  },
+  {
+    "question": "Give me 3 Police SI questions.",
+    "category": "Police SI",
+    "exam": "Police SI",
+    "answer": "1. Who was the first Home Minister of India?\nA. Sardar Vallabhbhai Patel\nB. Jawaharlal Nehru\nC. Rajendra Prasad\nD. B.R. Ambedkar\nAnswer: A\n\n2. The Indian Police Service (IPS) is controlled by which ministry?\nA. Ministry of Defence\nB. Ministry of Home Affairs\nC. Prime Minister's Office\nD. Ministry of External Affairs\nAnswer: B\n\n3. What is the highest rank in the Indian Police at the state level?\nA. Superintendent of Police (SP)\nB. Inspector General of Police (IGP)\nC. Director General of Police (DGP)\nD. Deputy Inspector General (DIG)\nAnswer: C",
+    "explanation": "These are sample multiple-choice questions for Police Sub-Inspector exams."
+  }
+]

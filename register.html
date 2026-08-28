@@ -7,33 +7,31 @@
     <title>Register - StudyApp</title>
     <!-- Link Google Font -->
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="css/style.css?v=1.2">
     <style>
+        /* Custom adjustment for branding icon */
         .brand-icon {
             width: 56px;
             height: 56px;
-            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
-            border-radius: 16px;
+            background: linear-gradient(135deg, #4f46e5 0%, #6366f1 100%);
+            border-radius: 14px;
             display: inline-flex;
             justify-content: center;
             align-items: center;
             margin-bottom: 20px;
-            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.35);
-            font-size: 26px;
+            box-shadow: 0 8px 16px rgba(79, 70, 229, 0.25);
+            font-size: 24px;
             color: #ffffff;
             animation: pulse 2s infinite;
         }
-
-        .page-title {
-            margin-bottom: 8px;
-            background: linear-gradient(135deg, #ffffff 40%, #a5b4fc 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            font-weight: 800;
-            display: inline-block;
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
         }
-
+        .page-title {
+            margin-bottom: 4px;
+        }
         /* Style language select uniquely */
         select#language {
             margin-bottom: 24px;
@@ -48,31 +46,16 @@
             outline: none;
             transition: all 0.3s;
         }
-
         select#language:focus {
             border-color: #6366f1;
             box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
-        }
-
-        @keyframes pulse {
-            0% {
-                transform: scale(1);
-            }
-
-            50% {
-                transform: scale(1.05);
-            }
-
-            100% {
-                transform: scale(1);
-            }
         }
     </style>
 </head>
 
 <body>
 
-    <div class="box">
+    <div class="login-box">
         <div class="brand-icon">🎓</div>
         <h1 id="title" class="page-title">Register</h1>
         <p class="subtitle" id="subtitleText">Create an account to start your learning journey</p>
@@ -83,23 +66,59 @@
         </select>
 
         <form action="register.php" method="POST" onsubmit="return validatePasswords()">
-            <input type="text" name="username" id="username" placeholder="Enter Username" required>
+            <input 
+                type="text" 
+                name="username" 
+                id="username" 
+                placeholder="Enter Username" 
+                required>
 
-            <input type="email" name="email" id="email" placeholder="Enter Email" required>
+            <input 
+                type="email" 
+                name="email" 
+                id="email" 
+                placeholder="Enter Email Address" 
+                required>
 
-            <input type="password" name="password" id="password" placeholder="Enter Password" required>
+            <div class="password-wrapper">
+                <input 
+                    type="password" 
+                    name="password" 
+                    id="password" 
+                    placeholder="Enter Password" 
+                    required>
+                <button type="button" class="password-toggle" onclick="togglePassword('password', this)" title="Show/Hide Password">👁️</button>
+            </div>
 
-            <input type="password" id="confirmPassword" placeholder="Confirm Password" required>
+            <div class="password-wrapper">
+                <input 
+                    type="password" 
+                    id="confirmPassword" 
+                    placeholder="Confirm Password" 
+                    required>
+                <button type="button" class="password-toggle" onclick="togglePassword('confirmPassword', this)" title="Show/Hide Password">👁️</button>
+            </div>
 
             <button type="submit" id="registerBtn">Register</button>
         </form>
 
         <div class="link-container">
-            <a href="login.html" id="loginText">Already Registered? Login</a>
+            <span id="loginText">Already Registered? </span><a href="login.html">Login here</a>
         </div>
     </div>
 
     <script>
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            if (input.type === "password") {
+                input.type = "text";
+                btn.textContent = "🙈";
+            } else {
+                input.type = "password";
+                btn.textContent = "👁️";
+            }
+        }
+
         function validatePasswords() {
             let password = document.getElementById("password").value;
             let confirmPassword = document.getElementById("confirmPassword").value;
@@ -107,9 +126,9 @@
 
             if (password != confirmPassword) {
                 if (language == "english") {
-                    alert("Passwords do not match");
+                    alert("Passwords do not match. Please try again.");
                 } else {
-                    alert("పాస్‌వర్డ్‌లు సరిపోలలేదు");
+                    alert("పాస్‌వర్డ్‌లు సరిపోలలేదు. దయచేసి మళ్లీ ప్రయత్నించండి.");
                 }
                 return false;
             }
@@ -127,16 +146,16 @@
                 document.getElementById("password").placeholder = "పాస్‌వర్డ్ నమోదు చేయండి";
                 document.getElementById("confirmPassword").placeholder = "పాస్‌వర్డ్ నిర్ధారించండి";
                 document.getElementById("registerBtn").innerHTML = "నమోదు";
-                document.getElementById("loginText").innerHTML = "ఇప్పటికే నమోదు అయ్యారా? లాగిన్";
+                document.getElementById("loginText").innerHTML = "ఇప్పటికే నమోదు అయ్యారా? ";
             } else {
                 document.getElementById("title").innerHTML = "Register";
                 document.getElementById("subtitleText").innerHTML = "Create an account to start your learning journey";
                 document.getElementById("username").placeholder = "Enter Username";
-                document.getElementById("email").placeholder = "Enter Email";
+                document.getElementById("email").placeholder = "Enter Email Address";
                 document.getElementById("password").placeholder = "Enter Password";
                 document.getElementById("confirmPassword").placeholder = "Confirm Password";
                 document.getElementById("registerBtn").innerHTML = "Register";
-                document.getElementById("loginText").innerHTML = "Already Registered? Login";
+                document.getElementById("loginText").innerHTML = "Already Registered? ";
             }
         }
     </script>

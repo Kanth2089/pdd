@@ -1,0 +1,52 @@
+[
+  {
+    "question": "What is this app?",
+    "intent": "app_info",
+    "answer": "This is StudyTime, a comprehensive study management app designed to help you generate timetables, track your progress, read books, and prepare for competitive exams."
+  },
+  {
+    "question": "How do I register?",
+    "intent": "registration",
+    "answer": "You can register by going to the Registration screen from the login page, entering your name, email, and password, and submitting the form."
+  },
+  {
+    "question": "How do I login?",
+    "intent": "login",
+    "answer": "You can login by entering your registered email and password on the Login screen."
+  },
+  {
+    "question": "How do I create a timetable?",
+    "intent": "timetable",
+    "answer": "You can create a study timetable by navigating to the Timetable section. You can enter your subjects, study hours, priorities, and exam dates to generate an optimized schedule."
+  },
+  {
+    "question": "What is the Books section?",
+    "intent": "books",
+    "answer": "The Books section allows you to explore and read study materials categorized by subject or exam type, such as Police SI, UPSC, SSC, etc."
+  },
+  {
+    "question": "How can I track my progress?",
+    "intent": "progress",
+    "answer": "You can track your progress in the Analytics and Dashboard sections, which show your study hours, completed tasks, and upcoming exams."
+  },
+  {
+    "question": "Which competitive exams are supported?",
+    "intent": "competitive_exams_info",
+    "answer": "We support preparation for various competitive exams including Police, Police SI, UPSC, SSC, Banking, Railway, and Groups."
+  },
+  {
+    "question": "How can I find Police books?",
+    "intent": "books",
+    "answer": "Go to the Books section and select the 'Police' or 'Police SI' category to find relevant study materials."
+  },
+  {
+    "question": "How can I use the chatbot?",
+    "intent": "chatbot_info",
+    "answer": "You can use the AI chatbot to ask questions about the app's features or get answers related to competitive exams like History, Polity, Geography, and more."
+  },
+  {
+    "question": "What is the Exams section?",
+    "intent": "exams",
+    "answer": "The Exams section provides practice tests and mock exams for your selected competitive categories to help you evaluate your preparation."
+  }
+]

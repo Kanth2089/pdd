@@ -36,23 +36,28 @@ if (empty($username) || empty($email) || empty($password)) {
     exit();
 }
 
-$username = $conn->real_escape_string($username);
-$email = $conn->real_escape_string($email);
-$password = $conn->real_escape_string($password);
-$language = $conn->real_escape_string($language);
+// Check if user already exists using prepared statement
+$checkStmt = $conn->prepare("SELECT id FROM users WHERE email = ?");
+$checkStmt->bind_param("s", $email);
+$checkStmt->execute();
+$checkResult = $checkStmt->get_result();
 
-// Check if user already exists
-$checkSql = "SELECT id FROM users WHERE email='$email'";
-$checkResult = $conn->query($checkSql);
 if ($checkResult && $checkResult->num_rows > 0) {
     echo json_encode(["status" => "error", "message" => "Email is already registered"]);
+    $checkStmt->close();
     exit();
 }
+$checkStmt->close();
 
-$sql = "INSERT INTO users (username, email, password, language) VALUES ('$username', '$email', '$password', '$language')";
+// Hash the password securely
+$hashedPassword = password_hash($password, PASSWORD_DEFAULT);
 
-if ($conn->query($sql) === TRUE) {
-    $newId = $conn->insert_id;
+// Insert user using prepared statement
+$stmt = $conn->prepare("INSERT INTO users (username, email, password, language) VALUES (?, ?, ?, ?)");
+$stmt->bind_param("ssss", $username, $email, $hashedPassword, $language);
+
+if ($stmt->execute()) {
+    $newId = $stmt->insert_id;
     echo json_encode([
         "status" => "success",
         "message" => "Registration successful",
@@ -64,6 +69,8 @@ if ($conn->query($sql) === TRUE) {
         ]
     ]);
 } else {
-    echo json_encode(["status" => "error", "message" => "Failed to register user: " . $conn->error]);
+    echo json_encode(["status" => "error", "message" => "Failed to register user: " . $stmt->error]);
 }
+
+$stmt->close();
 ?>
